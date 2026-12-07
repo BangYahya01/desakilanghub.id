@@ -15,6 +15,8 @@ class PublicPagesTest extends TestCase
 
     public function test_public_pages_render_successfully(): void
     {
+        $this->withoutVite();
+
         $routes = [
             '/',
             '/login',
@@ -34,6 +36,8 @@ class PublicPagesTest extends TestCase
 
     public function test_login_form_is_on_its_own_page(): void
     {
+        $this->withoutVite();
+
         $this->get('/')
             ->assertOk()
             ->assertDontSee('Login Administrator');
@@ -46,6 +50,8 @@ class PublicPagesTest extends TestCase
 
     public function test_news_detail_page_renders_published_article(): void
     {
+        $this->withoutVite();
+
         $news = News::create([
             'title' => 'Musyawarah Desa Kilang',
             'summary' => 'Ringkasan musyawarah desa.',
@@ -60,6 +66,8 @@ class PublicPagesTest extends TestCase
 
     public function test_draft_news_detail_is_not_public(): void
     {
+        $this->withoutVite();
+
         $news = News::create([
             'title' => 'Draf Berita',
             'content' => 'Belum dipublikasikan.',
@@ -71,6 +79,8 @@ class PublicPagesTest extends TestCase
 
     public function test_public_pages_render_with_content(): void
     {
+        $this->withoutVite();
+
         Finance::create([
             'date' => '2026-01-15',
             'type' => 'income',

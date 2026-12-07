@@ -97,15 +97,17 @@
             <dl class="mx-auto mt-12 grid max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3">
                 <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-5 backdrop-blur">
                     <dt class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9fc3ee]">Dusun</dt>
-                    <dd class="mt-1 text-2xl font-extrabold text-white">09</dd>
+                    <dd class="mt-1 text-2xl font-extrabold text-white">
+                        {{ $stats['hamlets'] !== null ? str_pad((string) $stats['hamlets'], 2, '0', STR_PAD_LEFT) : '—' }}
+                    </dd>
                 </div>
                 <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-5 backdrop-blur">
                     <dt class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9fc3ee]">Luas Wilayah</dt>
-                    <dd class="mt-1 text-2xl font-extrabold text-white">190 Ha</dd>
+                    <dd class="mt-1 text-2xl font-extrabold text-white">{{ $stats['area'] ?: '—' }}</dd>
                 </div>
                 <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-5 backdrop-blur">
                     <dt class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9fc3ee]">Rute Layanan</dt>
-                    <dd class="mt-1 text-2xl font-extrabold text-white">07</dd>
+                    <dd class="mt-1 text-2xl font-extrabold text-white">{{ str_pad((string) count($stops), 2, '0', STR_PAD_LEFT) }}</dd>
                 </div>
             </dl>
         </div>

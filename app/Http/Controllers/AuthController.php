@@ -15,7 +15,11 @@ class AuthController extends Controller
     {
         $news = \App\Models\News::where('published', true)->orderBy('created_at', 'desc')->take(5)->get();
 
-        return view('pages.home', compact('news'));
+        return view('pages.home', [
+            'news' => $news,
+            'profile' => \App\Support\VillageData::profile(),
+            'stats' => \App\Support\VillageData::stats(),
+        ]);
     }
 
     // Halaman form login (terpisah dari landing page)
