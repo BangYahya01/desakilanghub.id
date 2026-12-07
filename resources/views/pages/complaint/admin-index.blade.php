@@ -69,7 +69,7 @@
                                     <form action="/admin/complaint/{{ $item->id }}/status" method="POST">
                                         @csrf
                                         <select name="status" onchange="this.form.submit()"
-                                            class="ak-input !px-2.5 !py-1.5 text-xs">
+                                            class="ak-input px-2.5! py-1.5! text-xs">
                                             <option value="new" {{ $item->status == 'new' ? 'selected' : '' }}>Baru</option>
                                             <option value="processing" {{ $item->status == 'processing' ? 'selected' : '' }}>Sedang Diproses</option>
                                             <option value="completed" {{ $item->status == 'completed' ? 'selected' : '' }}>Selesai</option>
