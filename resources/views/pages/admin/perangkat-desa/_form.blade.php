@@ -7,7 +7,6 @@
         <label for="name" class="ak-label">Nama <span class="text-red-500">*</span></label>
         <input type="text" id="name" name="name" value="{{ old('name', $official->name ?? '') }}"
             class="ak-input @error('name') ak-input-error @enderror" placeholder="Nama lengkap" required>
-        <p class="ak-help">Boleh dikosongkan bila nama pejabat belum diketahui.</p>
         @error('name')
             <p class="ak-error">{{ $message }}</p>
         @enderror
