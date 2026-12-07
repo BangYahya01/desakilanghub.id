@@ -1,215 +1,85 @@
 @extends('layouts.app')
 
+@section('title', 'Permintaan Akun')
+
 @section('content')
-<div class="d-sm-flex align-items-center justify-content-between mb-4">
-    <h1 class="h3 mb-0 text-gray-800">Permintaan Akun</h1>
-</div>
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold tracking-tight text-gray-900">Permintaan Akun</h1>
+            <p class="mt-1 text-sm text-gray-500">Tinjau pendaftaran akun baru dari warga desa.</p>
+        </div>
+        <a href="/account-list" class="ak-btn ak-btn-secondary">
+            <i class="fas fa-users"></i> Daftar Akun
+        </a>
+    </div>
 
-{{-- Flash Messages --}}
-@if (session('success'))
-<div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
-    {{ session('success') }}
-    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-</div>
-@endif
+    <div class="ak-card overflow-hidden">
+        <div class="ak-card-head">
+            <h2 class="ak-card-title">Pendaftar Baru</h2>
+            <span class="ak-badge ak-badge-neutral">{{ $users->count() }} permintaan</span>
+        </div>
 
-@if (session('deleted'))
-<div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
-    {{ session('deleted') }}
-    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-</div>
-@endif
+        <div class="overflow-x-auto">
+            <table class="ak-table">
+                <thead class="ak-table-head">
+                    <tr>
+                        <th class="ak-th w-14 text-center">No</th>
+                        <th class="ak-th">Nama</th>
+                        <th class="ak-th">Email</th>
+                        <th class="ak-th">Status / Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($users as $user)
+                        <tr class="ak-row">
+                            <td class="ak-td text-center text-gray-500">{{ $loop->iteration }}</td>
+                            <td class="ak-td font-semibold text-gray-900">{{ $user->name }}</td>
+                            <td class="ak-td text-gray-500">{{ $user->email }}</td>
+                            <td class="ak-td">
+                                @if ($user->status == 'submitted')
+                                    <div class="flex flex-col gap-2">
+                                        <form action="/user/{{ $user->id }}/approve-simple" method="POST"
+                                            data-confirm="Akun ini akan diaktifkan tanpa menambahkan sebagai penduduk. User tidak akan bisa membuat aduan.">
+                                            @csrf
+                                            <button type="submit" class="ak-btn ak-btn-primary ak-btn-sm w-full">
+                                                <i class="fas fa-check-circle"></i> Setujui Saja
+                                            </button>
+                                        </form>
 
-<div class="row">
-    <div class="col">
-        <div class="card shadow">
-            <div class="card-body">
-                <div class="table-responsive">
-                    <table class="table table-bordered table-hovered">
-                        <thead>
-                            <tr>
-                                <th>No</th>
-                                <th>Nama</th>
-                                <th>Email</th>
-                                <th>Permintaan Akun</th>
-                            </tr>
-                        </thead>
+                                        <a href="/user/{{ $user->id }}/approve" class="ak-btn ak-btn-warning ak-btn-sm w-full">
+                                            <i class="fas fa-user-plus"></i> Setujui &amp; Tambah Penduduk
+                                        </a>
 
-                        @if ($users->count() < 1)
-                            <tbody>
-                            <tr>
-                                <td colspan="4" class="text-center">Tidak ada akun</td>
-                            </tr>
-                            </tbody>
-                            @else
-                            <tbody>
-                                @foreach ($users as $user)
-                                <tr>
-                                    <td class="text-center">{{ $loop->iteration }}</td>
-                                    <td>{{ $user->name }}</td>
-                                    <td>{{ $user->email }}</td>
-
-                                    <td>
-                                        @if ($user->status == 'submitted')
-                                        <div class="d-flex flex-column" style="gap: 5px;">
-                                            {{-- Tombol Setujui Saja --}}
-                                            <form action="/user/{{ $user->id }}/approve-simple" method="POST"
-                                                style="display:inline;">
-                                                @csrf
-                                                <button type="submit"
-                                                    class="btn btn-primary btn-sm w-100 approve-simple-confirm">
-                                                    <i class="fas fa-check-circle"></i> Setujui Saja
-                                                </button>
-                                            </form>
-
-                                            {{-- Tombol Setujui & Tambah Penduduk --}}
-                                            <a href="/user/{{ $user->id }}/approve"
-                                                class="btn btn-success btn-sm w-100">
-                                                <i class="fas fa-user-plus"></i> Setujui & Tambah Penduduk
-                                            </a>
-
-                                            {{-- Tombol Tolak --}}
-                                            <form action="/user/{{ $user->id }}/reject" method="POST"
-                                                style="display:inline;">
-                                                @csrf
-                                                <button type="submit" class="btn btn-danger btn-sm w-100 reject-confirm">
-                                                    <i class="fas fa-times"></i> Tolak
-                                                </button>
-                                            </form>
-                                        </div>
-                                        @elseif ($user->status == 'approved')
-                                        <span class="badge bg-success">Disetujui</span>
-                                        @elseif ($user->status == 'rejected')
-                                        <span class="badge bg-danger">Ditolak</span>
-                                        @endif
-                                    </td>
-                                </tr>
-                                @endforeach
-                            </tbody>
-                            @endif
-                    </table>
-                </div>
-            </div>
+                                        <form action="/user/{{ $user->id }}/reject" method="POST"
+                                            data-confirm="Akun ini akan ditolak dan tidak bisa login.">
+                                            @csrf
+                                            <button type="submit"
+                                                class="ak-btn ak-btn-sm w-full bg-red-50 text-red-600 hover:bg-red-100">
+                                                <i class="fas fa-times"></i> Tolak
+                                            </button>
+                                        </form>
+                                    </div>
+                                @elseif ($user->status == 'approved')
+                                    <span class="ak-badge ak-badge-success">Disetujui</span>
+                                @elseif ($user->status == 'rejected')
+                                    <span class="ak-badge ak-badge-danger">Ditolak</span>
+                                @endif
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="4" class="ak-empty">
+                                <div
+                                    class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gray-50 ring-1 ring-inset ring-gray-100">
+                                    <i class="fas fa-user-clock text-lg text-gray-300"></i>
+                                </div>
+                                <p class="mt-4 font-semibold text-gray-600">Tidak ada permintaan akun</p>
+                                <p class="mt-1 text-xs text-gray-400">Pendaftaran warga baru akan tampil di sini.</p>
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
     </div>
-</div>
-
-{{-- SweetAlert2 --}}
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-<script>
-    // SweetAlert SETUJUI SAJA
-    document.querySelectorAll('.approve-simple-confirm').forEach(btn => {
-        btn.addEventListener('click', function(e) {
-            e.preventDefault();
-            let form = this.closest('form');
-
-            Swal.fire({
-                title: 'Setujui Akun Saja?',
-                html: "Akun ini akan diaktifkan <strong>tanpa</strong> menambahkan sebagai penduduk.<br><br>" +
-                    "<small class='text-muted'>User ini tidak akan bisa membuat aduan.</small>",
-                icon: 'question',
-                showCancelButton: true,
-                confirmButtonText: 'Ya, Setujui Saja!',
-                cancelButtonText: 'Batal',
-                confirmButtonColor: '#059669'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    form.submit();
-                }
-            });
-        });
-    });
-
-    // SweetAlert TOLAK
-    document.querySelectorAll('.reject-confirm').forEach(btn => {
-        btn.addEventListener('click', function(e) {
-            e.preventDefault();
-            let form = this.closest('form');
-
-            Swal.fire({
-                title: 'Tolak Akun?',
-                text: "Akun ini akan ditolak dan tidak bisa login.",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonText: 'Ya, Tolak!',
-                cancelButtonText: 'Batal'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    form.submit();
-                }
-            });
-        });
-    });
-</script>
-<style>
-    /* ===========================
-                   GAYA TABEL PERMINTAAN AKUN
-                   Sama seperti Data Penduduk
-                ============================ */
-
-    /* Header tabel */
-    .table thead th {
-        background: #0f172a;
-        color: white !important;
-        text-align: center;
-        font-weight: 600;
-        padding: 12px;
-        border-bottom: none;
-    }
-
-    /* Sel tabel */
-    .table tbody td {
-        vertical-align: middle;
-        padding: 10px;
-        font-size: 14px;
-    }
-
-    /* Border tabel */
-    .table-bordered {
-        border: 1px solid #d1d3e2;
-    }
-
-    .table-bordered td,
-    .table-bordered th {
-        border: 1px solid #d1d3e2;
-    }
-
-    /* Hover Baris */
-    .table tbody tr:hover {
-        background-color: #ecfdf5;
-    }
-
-    /* Tombol Setujui & Tolak */
-    .btn-success.btn-sm,
-    .btn-danger.btn-sm {
-        padding: 5px 12px;
-        font-size: 13px;
-        border-radius: 6px;
-        font-weight: 500;
-    }
-
-    /* Badge Status */
-    .badge {
-        padding: 6px 10px;
-        font-size: 12px;
-        border-radius: 6px;
-    }
-
-    /* ===========================
-                   RESPONSIVE
-                ============================ */
-    @media (max-width: 768px) {
-        .table-responsive {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .table td,
-        .table th {
-            white-space: nowrap;
-        }
-    }
-</style>
-
 @endsection

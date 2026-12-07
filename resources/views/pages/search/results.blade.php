@@ -1,241 +1,216 @@
 @extends('layouts.app')
 
+@section('title', 'Hasil Pencarian')
+
 @section('content')
-<!-- Page Heading -->
-<div class="d-sm-flex align-items-center justify-content-between mb-4">
-    <h1 class="h3 mb-0 text-gray-800">Hasil Pencarian</h1>
-    <a href="javascript:history.back()" class="d-none d-sm-inline-block btn btn-sm btn-secondary shadow-sm">
-        <i class="fas fa-arrow-left fa-sm text-white-50"></i> Kembali
-    </a>
-</div>
-
-{{-- Flash Messages --}}
-@if (session('error'))
-<div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
-    {{ session('error') }}
-    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-</div>
-@endif
-
-{{-- Search Form --}}
-<div class="row mb-4">
-    <div class="col">
-        <div class="card shadow">
-            <div class="card-body">
-                <form action="/search" method="GET" class="form-inline">
-                    @csrf
-                    <div class="input-group w-100">
-                        <input type="text" name="q" class="form-control"
-                            placeholder="Cari aduan..."
-                            value="{{ $query }}" required>
-                        <div class="input-group-append">
-                            <button class="btn btn-primary" type="submit">
-                                <i class="fas fa-search"></i> Cari
-                            </button>
-                        </div>
-                    </div>
-                </form>
-            </div>
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold tracking-tight text-gray-900">Hasil Pencarian</h1>
+            <p class="mt-1 text-sm text-gray-500">
+                Menampilkan hasil untuk <span class="font-semibold text-gray-800">"{{ $query }}"</span>.
+            </p>
         </div>
+        <a href="javascript:history.back()" class="ak-btn ak-btn-secondary">
+            <i class="fas fa-arrow-left"></i> Kembali
+        </a>
     </div>
-</div>
 
-{{-- Results --}}
-@if($isAdmin)
-{{-- Admin Results --}}
-
-{{-- Complaints Results --}}
-<div class="row mb-4">
-    <div class="col">
-        <div class="card shadow">
-            <div class="card-header py-3">
-                <h6 class="m-0 font-weight-bold text-primary">
-                    <i class="fas fa-scroll"></i> Aduan ({{ $complaints->count() }})
-                </h6>
+    <form action="/search" method="GET" class="mb-6">
+        <div class="flex flex-col gap-2 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:flex-row">
+            <div class="relative flex-1">
+                <i class="fas fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-gray-400"></i>
+                <input type="text" name="q" value="{{ $query }}" required
+                    placeholder="Cari data, aduan, berita..."
+                    class="w-full rounded-xl border border-gray-200 bg-gray-50/50 py-2.5 pl-10 pr-4 text-sm text-gray-700 placeholder-gray-400 transition-all focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
             </div>
-            <div class="card-body">
-                @if($complaints->count() > 0)
-                <div class="table-responsive">
-                    <table class="table table-bordered">
-                        <thead>
+            <button type="submit" class="ak-btn ak-btn-primary">
+                <i class="fas fa-search"></i> Cari
+            </button>
+        </div>
+    </form>
+
+    @if ($isAdmin)
+        <div class="ak-card mb-6 overflow-hidden">
+            <div class="ak-card-head">
+                <h2 class="ak-card-title inline-flex items-center gap-2">
+                    <i class="fas fa-scroll text-emerald-600"></i> Aduan
+                </h2>
+                <span class="ak-badge ak-badge-neutral">{{ $complaints->count() }} hasil</span>
+            </div>
+
+            @if ($complaints->count() > 0)
+                <div class="overflow-x-auto">
+                    <table class="ak-table">
+                        <thead class="ak-table-head">
                             <tr>
-                                <th>No</th>
-                                <th>Nama Warga</th>
-                                <th>Judul</th>
-                                <th>Isi Aduan</th>
-                                <th>Status</th>
-                                <th>Tanggal</th>
-                                <th>Aksi</th>
+                                <th class="ak-th w-14 text-center">No</th>
+                                <th class="ak-th">Nama Warga</th>
+                                <th class="ak-th">Judul</th>
+                                <th class="ak-th">Isi Aduan</th>
+                                <th class="ak-th">Status</th>
+                                <th class="ak-th">Tanggal</th>
+                                <th class="ak-th text-right">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach($complaints as $item)
-                            <tr>
-                                <td>{{ $loop->iteration }}</td>
-                                <td>{{ $item->resident->name ?? 'Tidak Diketahui' }}</td>
-                                <td>{{ $item->title }}</td>
-                                <td class="text-wrap text-break">{{ Str::limit($item->content, 100) }}</td>
-                                <td>
-                                    <span class="badge 
-                                                @if($item->status == 'new') bg-warning
-                                                @elseif($item->status == 'processing') bg-info
-                                                @else bg-success @endif">
-                                        {{ $item->status_label }}
-                                    </span>
-                                </td>
-                                <td>{{ $item->report_date_label }}</td>
-                                <td>
-                                    <a href="/admin/complaint" class="btn btn-sm btn-info">
-                                        <i class="fas fa-eye"></i> Lihat
-                                    </a>
-                                </td>
-                            </tr>
+                            @foreach ($complaints as $item)
+                                @php
+                                    $tone = match ($item->status) {
+                                        'new' => 'ak-badge-warning',
+                                        'processing' => 'ak-badge-neutral',
+                                        default => 'ak-badge-success',
+                                    };
+                                @endphp
+                                <tr class="ak-row">
+                                    <td class="ak-td text-center text-gray-500">{{ $loop->iteration }}</td>
+                                    <td class="ak-td font-semibold text-gray-900">{{ $item->resident->name ?? 'Tidak Diketahui' }}</td>
+                                    <td class="ak-td">{{ $item->title }}</td>
+                                    <td class="ak-td max-w-xs">
+                                        <span class="line-clamp-2 text-gray-500">{{ Str::limit($item->content, 100) }}</span>
+                                    </td>
+                                    <td class="ak-td"><span class="ak-badge {{ $tone }}">{{ $item->status_label }}</span></td>
+                                    <td class="ak-td whitespace-nowrap text-gray-500">{{ $item->report_date_label }}</td>
+                                    <td class="ak-td text-right">
+                                        <a href="/admin/complaint/{{ $item->id }}" class="ak-btn ak-btn-secondary ak-btn-sm">
+                                            <i class="fas fa-eye"></i> Lihat
+                                        </a>
+                                    </td>
+                                </tr>
                             @endforeach
                         </tbody>
                     </table>
                 </div>
-                @else
-                <p class="text-center text-muted">Tidak ada aduan yang ditemukan untuk "{{ $query }}"</p>
-                @endif
-            </div>
+            @else
+                <div class="ak-empty">
+                    <i class="fas fa-inbox mb-3 text-3xl text-gray-200"></i>
+                    <p>Tidak ada aduan yang ditemukan untuk "{{ $query }}".</p>
+                </div>
+            @endif
         </div>
-    </div>
-</div>
 
-{{-- Residents Results --}}
-<div class="row">
-    <div class="col">
-        <div class="card shadow">
-            <div class="card-header py-3">
-                <h6 class="m-0 font-weight-bold text-primary">
-                    <i class="fas fa-users"></i> Penduduk ({{ $residents->count() }})
-                </h6>
+        <div class="ak-card overflow-hidden">
+            <div class="ak-card-head">
+                <h2 class="ak-card-title inline-flex items-center gap-2">
+                    <i class="fas fa-users text-emerald-600"></i> Penduduk
+                </h2>
+                <span class="ak-badge ak-badge-neutral">{{ $residents->count() }} hasil</span>
             </div>
-            <div class="card-body">
-                @if($residents->count() > 0)
-                <div class="table-responsive">
-                    <table class="table table-bordered">
-                        <thead>
+
+            @if ($residents->count() > 0)
+                <div class="overflow-x-auto">
+                    <table class="ak-table">
+                        <thead class="ak-table-head">
                             <tr>
-                                <th>No</th>
-                                <th>NIK</th>
-                                <th>Nama</th>
-                                <th>Alamat</th>
-                                <th>Jenis Kelamin</th>
-                                <th>Status</th>
-                                <th>Aksi</th>
+                                <th class="ak-th w-14 text-center">No</th>
+                                <th class="ak-th">NIK</th>
+                                <th class="ak-th">Nama</th>
+                                <th class="ak-th">Alamat</th>
+                                <th class="ak-th">Jenis Kelamin</th>
+                                <th class="ak-th">Status</th>
+                                <th class="ak-th text-right">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach($residents as $item)
-                            <tr>
-                                <td>{{ $loop->iteration }}</td>
-                                <td>{{ $item->nik }}</td>
-                                <td>{{ $item->name }}</td>
-                                <td class="text-wrap text-break">{{ Str::limit($item->address, 100) }}</td>
-                                <td>{{ $item->gender_label }}</td>
-                                <td>
-                                    <span class="badge 
-                                                @if($item->status == 'active') bg-success
-                                                @elseif($item->status == 'moved') bg-warning
-                                                @else bg-secondary @endif">
-                                        {{ $item->status_label }}
-                                    </span>
-                                </td>
-                                <td>
-                                    <a href="/resident/{{ $item->id }}/edit" class="btn btn-sm btn-warning">
-                                        <i class="fas fa-edit"></i> Edit
-                                    </a>
-                                </td>
-                            </tr>
+                            @foreach ($residents as $item)
+                                <tr class="ak-row">
+                                    <td class="ak-td text-center text-gray-500">{{ $loop->iteration }}</td>
+                                    <td class="ak-td font-mono text-[13px]">{{ $item->nik }}</td>
+                                    <td class="ak-td font-semibold text-gray-900">{{ $item->name }}</td>
+                                    <td class="ak-td max-w-xs">
+                                        <span class="line-clamp-2 text-gray-500">{{ Str::limit($item->address, 100) }}</span>
+                                    </td>
+                                    <td class="ak-td">{{ $item->gender_label }}</td>
+                                    <td class="ak-td">
+                                        @php
+                                            $tone = match ($item->status) {
+                                                'active' => 'ak-badge-success',
+                                                'moved' => 'ak-badge-warning',
+                                                default => 'ak-badge-neutral',
+                                            };
+                                        @endphp
+                                        <span class="ak-badge {{ $tone }}">{{ $item->status_label }}</span>
+                                    </td>
+                                    <td class="ak-td text-right">
+                                        <a href="/resident/{{ $item->id }}/edit" class="ak-btn ak-btn-secondary ak-btn-sm">
+                                            <i class="fas fa-pen"></i> Edit
+                                        </a>
+                                    </td>
+                                </tr>
                             @endforeach
                         </tbody>
                     </table>
                 </div>
-                @else
-                <p class="text-center text-muted">Tidak ada penduduk yang ditemukan untuk "{{ $query }}"</p>
-                @endif
-            </div>
+            @else
+                <div class="ak-empty">
+                    <i class="fas fa-inbox mb-3 text-3xl text-gray-200"></i>
+                    <p>Tidak ada penduduk yang ditemukan untuk "{{ $query }}".</p>
+                </div>
+            @endif
         </div>
-    </div>
-</div>
-
-@else
-{{-- User Results --}}
-<div class="row">
-    <div class="col">
-        <div class="card shadow">
-            <div class="card-header py-3">
-                <h6 class="m-0 font-weight-bold text-primary">
-                    <i class="fas fa-scroll"></i> Aduan Saya ({{ $complaints->count() }})
-                </h6>
+    @else
+        <div class="ak-card overflow-hidden">
+            <div class="ak-card-head">
+                <h2 class="ak-card-title inline-flex items-center gap-2">
+                    <i class="fas fa-scroll text-emerald-600"></i> Aduan Saya
+                </h2>
+                <span class="ak-badge ak-badge-neutral">{{ $complaints->count() }} hasil</span>
             </div>
-            <div class="card-body">
-                @if($complaints->count() > 0)
-                <div class="table-responsive">
-                    <table class="table table-bordered">
-                        <thead>
+
+            @if ($complaints->count() > 0)
+                <div class="overflow-x-auto">
+                    <table class="ak-table">
+                        <thead class="ak-table-head">
                             <tr>
-                                <th>No</th>
-                                <th>Judul</th>
-                                <th>Isi Aduan</th>
-                                <th>Status</th>
-                                <th>Tanggal</th>
-                                <th>Aksi</th>
+                                <th class="ak-th w-14 text-center">No</th>
+                                <th class="ak-th">Judul</th>
+                                <th class="ak-th">Isi Aduan</th>
+                                <th class="ak-th">Status</th>
+                                <th class="ak-th">Tanggal</th>
+                                <th class="ak-th text-right">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach($complaints as $item)
-                            <tr>
-                                <td>{{ $loop->iteration }}</td>
-                                <td>{{ $item->title }}</td>
-                                <td class="text-wrap text-break">{{ Str::limit($item->content, 100) }}</td>
-                                <td>{{ $item->status_label }}</td>
-                                <td>{{ $item->report_date_label }}</td>
-                                <td>
-                                    @if($item->status != 'completed')
-                                    <a href="/complaint/{{ $item->id }}/edit" class="btn btn-sm btn-warning">
-                                        <i class="fas fa-edit"></i> Edit
-                                    </a>
-                                    @endif
-                                    <a href="/complaint" class="btn btn-sm btn-info">
-                                        <i class="fas fa-eye"></i> Lihat
-                                    </a>
-                                </td>
-                            </tr>
+                            @foreach ($complaints as $item)
+                                @php
+                                    $tone = match ($item->status) {
+                                        'new' => 'ak-badge-warning',
+                                        'processing' => 'ak-badge-neutral',
+                                        default => 'ak-badge-success',
+                                    };
+                                @endphp
+                                <tr class="ak-row">
+                                    <td class="ak-td text-center text-gray-500">{{ $loop->iteration }}</td>
+                                    <td class="ak-td font-semibold text-gray-900">{{ $item->title }}</td>
+                                    <td class="ak-td max-w-xs">
+                                        <span class="line-clamp-2 text-gray-500">{{ Str::limit($item->content, 100) }}</span>
+                                    </td>
+                                    <td class="ak-td"><span class="ak-badge {{ $tone }}">{{ $item->status_label }}</span></td>
+                                    <td class="ak-td whitespace-nowrap text-gray-500">{{ $item->report_date_label }}</td>
+                                    <td class="ak-td">
+                                        <div class="flex items-center justify-end gap-1.5">
+                                            @if ($item->status != 'completed')
+                                                <a href="/complaint/{{ $item->id }}/edit" title="Edit"
+                                                    class="ak-icon-btn">
+                                                    <i class="fas fa-pen text-xs"></i>
+                                                </a>
+                                            @endif
+                                            <a href="/complaint/{{ $item->id }}" title="Lihat"
+                                                class="ak-icon-btn">
+                                                <i class="fas fa-eye text-xs"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
                             @endforeach
                         </tbody>
                     </table>
                 </div>
-                @else
-                <p class="text-center text-muted">Tidak ada aduan yang ditemukan untuk "{{ $query }}"</p>
-                @endif
-            </div>
+            @else
+                <div class="ak-empty">
+                    <i class="fas fa-inbox mb-3 text-3xl text-gray-200"></i>
+                    <p>Tidak ada aduan yang ditemukan untuk "{{ $query }}".</p>
+                </div>
+            @endif
         </div>
-    </div>
-</div>
-@endif
-
-<style>
-    .table-responsive {
-        width: 100%;
-        overflow-x: auto;
-    }
-
-    table {
-        min-width: 800px;
-    }
-
-    table thead th {
-        background: #0f172a;
-        color: #fff;
-        text-align: center;
-    }
-
-    table tbody tr:hover {
-        background: #ecfdf5;
-        transition: 0.2s ease;
-    }
-</style>
-
+    @endif
 @endsection

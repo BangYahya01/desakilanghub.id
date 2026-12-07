@@ -1,155 +1,220 @@
 @extends('layouts.app')
 
+@section('title', 'Profil Desa')
+
 @section('content')
-    <!-- Page Heading -->
-    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-            <h1 class="h3 mb-0 text-gray-800">Profil Desa</h1>
-            <p class="mb-0 text-sm text-gray-500">Data ini dipakai oleh halaman publik /profil-desa, /kontak-operasional,
-                dan footer portal desa.</p>
+            <h1 class="text-2xl font-bold tracking-tight text-gray-900">Profil Desa</h1>
+            <p class="mt-1 text-sm text-gray-500">
+                Data ini dipakai halaman <span class="font-medium text-gray-700">/profil-desa</span>,
+                <span class="font-medium text-gray-700">/kontak-operasional</span>, dan footer portal.
+            </p>
         </div>
-        <a href="/profil-desa" target="_blank" class="d-none d-sm-inline-block btn btn-sm btn-outline-primary shadow-sm">
-            <i class="fas fa-external-link-alt fa-sm"></i> Lihat Halaman Publik
+        <a href="/profil-desa" target="_blank" rel="noopener" class="ak-btn ak-btn-secondary">
+            <i class="fas fa-arrow-up-right-from-square"></i> Lihat Halaman Publik
         </a>
     </div>
 
-    @if (session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
-
-    @if ($errors->any())
-        <div class="alert alert-danger">
-            <ul class="mb-0">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
-    <form action="/admin/profil-desa" method="POST">
+    <form action="/admin/profil-desa" method="POST" class="space-y-6">
         @csrf
         @method('PUT')
 
-        <div class="card shadow mb-4">
-            <div class="card-header py-3">
-                <h6 class="m-0 font-weight-bold text-primary">Identitas &amp; Wilayah</h6>
+        <div class="ak-card">
+            <div class="ak-card-head">
+                <h2 class="ak-card-title">Identitas &amp; Wilayah</h2>
             </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-6 form-group">
-                        <label for="village_name">Nama Desa <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control" id="village_name" name="village_name"
-                            value="{{ old('village_name', $profile->village_name) }}" required>
+            <div class="ak-card-body grid grid-cols-1 gap-5 md:grid-cols-2">
+                <div>
+                    <label for="village_name" class="ak-label">Nama Desa <span class="text-red-500">*</span></label>
+                    <input type="text" id="village_name" name="village_name"
+                        value="{{ old('village_name', $profile->village_name) }}"
+                        class="ak-input @error('village_name') ak-input-error @enderror" required>
+                    @error('village_name')
+                        <p class="ak-error">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="district" class="ak-label">Kecamatan</label>
+                    <input type="text" id="district" name="district"
+                        value="{{ old('district', $profile->district) }}"
+                        class="ak-input @error('district') ak-input-error @enderror">
+                    @error('district')
+                        <p class="ak-error">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="regency" class="ak-label">Kabupaten</label>
+                    <input type="text" id="regency" name="regency" value="{{ old('regency', $profile->regency) }}"
+                        class="ak-input @error('regency') ak-input-error @enderror">
+                    @error('regency')
+                        <p class="ak-error">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="province" class="ak-label">Provinsi</label>
+                    <input type="text" id="province" name="province" value="{{ old('province', $profile->province) }}"
+                        class="ak-input @error('province') ak-input-error @enderror">
+                    @error('province')
+                        <p class="ak-error">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 md:col-span-2 md:grid-cols-4">
+                    <div>
+                        <label for="area" class="ak-label">Luas Wilayah</label>
+                        <input type="text" id="area" name="area" value="{{ old('area', $profile->area) }}"
+                            class="ak-input @error('area') ak-input-error @enderror" placeholder="190 Ha">
+                        @error('area')
+                            <p class="ak-error">{{ $message }}</p>
+                        @enderror
                     </div>
-                    <div class="col-md-6 form-group">
-                        <label for="district">Kecamatan</label>
-                        <input type="text" class="form-control" id="district" name="district"
-                            value="{{ old('district', $profile->district) }}">
+
+                    <div>
+                        <label for="hamlets_count" class="ak-label">Jumlah Dusun</label>
+                        <input type="number" id="hamlets_count" name="hamlets_count" min="0" max="999"
+                            value="{{ old('hamlets_count', $profile->hamlets_count) }}"
+                            class="ak-input @error('hamlets_count') ak-input-error @enderror">
+                        @error('hamlets_count')
+                            <p class="ak-error">{{ $message }}</p>
+                        @enderror
                     </div>
-                    <div class="col-md-6 form-group">
-                        <label for="regency">Kabupaten</label>
-                        <input type="text" class="form-control" id="regency" name="regency"
-                            value="{{ old('regency', $profile->regency) }}">
+
+                    <div>
+                        <label for="families_count" class="ak-label">Jumlah KK</label>
+                        <input type="number" id="families_count" name="families_count" min="0" max="999999"
+                            value="{{ old('families_count', $profile->families_count) }}"
+                            class="ak-input @error('families_count') ak-input-error @enderror">
+                        <p class="ak-help">Kosongkan bila belum diketahui.</p>
+                        @error('families_count')
+                            <p class="ak-error">{{ $message }}</p>
+                        @enderror
                     </div>
-                    <div class="col-md-6 form-group">
-                        <label for="province">Provinsi</label>
-                        <input type="text" class="form-control" id="province" name="province"
-                            value="{{ old('province', $profile->province) }}">
-                    </div>
-                    <div class="col-md-4 form-group">
-                        <label for="area">Luas Wilayah</label>
-                        <input type="text" class="form-control" id="area" name="area"
-                            value="{{ old('area', $profile->area) }}" placeholder="Contoh: 190 Ha">
-                    </div>
-                    <div class="col-md-4 form-group">
-                        <label for="hamlets_count">Jumlah Dusun</label>
-                        <input type="number" class="form-control" id="hamlets_count" name="hamlets_count" min="0"
-                            max="999" value="{{ old('hamlets_count', $profile->hamlets_count) }}">
-                    </div>
-                    <div class="col-md-4 form-group">
-                        <label for="families_count">Jumlah KK</label>
-                        <input type="number" class="form-control" id="families_count" name="families_count" min="0"
-                            max="999999" value="{{ old('families_count', $profile->families_count) }}">
-                        <small class="form-text text-muted">Kosongkan jika belum diketahui.</small>
-                    </div>
-                    <div class="col-md-4 form-group">
-                        <label for="population_count">Jumlah Penduduk</label>
-                        <input type="number" class="form-control" id="population_count" name="population_count" min="0"
-                            max="9999999" value="{{ old('population_count', $profile->population_count) }}"
-                            placeholder="Contoh: 6599">
+
+                    <div>
+                        <label for="population_count" class="ak-label">Jumlah Penduduk</label>
+                        <input type="number" id="population_count" name="population_count" min="0" max="9999999"
+                            value="{{ old('population_count', $profile->population_count) }}"
+                            class="ak-input @error('population_count') ak-input-error @enderror" placeholder="6599">
+                        @error('population_count')
+                            <p class="ak-error">{{ $message }}</p>
+                        @enderror
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="card shadow mb-4">
-            <div class="card-header py-3">
-                <h6 class="m-0 font-weight-bold text-primary">Sejarah, Visi &amp; Misi</h6>
+        <div class="ak-card">
+            <div class="ak-card-head">
+                <h2 class="ak-card-title">Sejarah, Visi &amp; Misi</h2>
             </div>
-            <div class="card-body">
-                <div class="form-group">
-                    <label for="history">Sejarah Desa</label>
-                    <textarea class="form-control" id="history" name="history" rows="6"
+            <div class="ak-card-body space-y-5">
+                <div>
+                    <label for="history" class="ak-label">Sejarah Desa</label>
+                    <textarea id="history" name="history" rows="6"
+                        class="ak-input @error('history') ak-input-error @enderror"
                         placeholder="Pisahkan antar paragraf dengan satu baris kosong">{{ old('history', $profile->history) }}</textarea>
+                    @error('history')
+                        <p class="ak-error">{{ $message }}</p>
+                    @enderror
                 </div>
-                <div class="form-group">
-                    <label for="vision">Visi</label>
-                    <textarea class="form-control" id="vision" name="vision" rows="2">{{ old('vision', $profile->vision) }}</textarea>
+
+                <div>
+                    <label for="vision" class="ak-label">Visi</label>
+                    <textarea id="vision" name="vision" rows="2"
+                        class="ak-input @error('vision') ak-input-error @enderror">{{ old('vision', $profile->vision) }}</textarea>
+                    @error('vision')
+                        <p class="ak-error">{{ $message }}</p>
+                    @enderror
                 </div>
-                <div class="form-group">
-                    <label for="mission">Misi</label>
-                    <textarea class="form-control" id="mission" name="mission" rows="5"
+
+                <div>
+                    <label for="mission" class="ak-label">Misi</label>
+                    <textarea id="mission" name="mission" rows="5"
+                        class="ak-input @error('mission') ak-input-error @enderror"
                         placeholder="Satu misi per baris">{{ old('mission', $profile->mission) }}</textarea>
-                    <small class="form-text text-muted">Tulis satu poin misi pada setiap baris.</small>
+                    <p class="ak-help">Tulis satu poin misi pada setiap baris.</p>
+                    @error('mission')
+                        <p class="ak-error">{{ $message }}</p>
+                    @enderror
                 </div>
             </div>
         </div>
 
-        <div class="card shadow mb-4">
-            <div class="card-header py-3">
-                <h6 class="m-0 font-weight-bold text-primary">Kontak, Jam Pelayanan &amp; Peta</h6>
+        <div class="ak-card">
+            <div class="ak-card-head">
+                <h2 class="ak-card-title">Kontak, Jam Pelayanan &amp; Peta</h2>
             </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-12 form-group">
-                        <label for="address">Alamat Kantor Desa</label>
-                        <input type="text" class="form-control" id="address" name="address"
-                            value="{{ old('address', $profile->address) }}">
-                    </div>
-                    <div class="col-md-6 form-group">
-                        <label for="phone">Telepon / WhatsApp</label>
-                        <input type="text" class="form-control" id="phone" name="phone"
-                            value="{{ old('phone', $profile->phone) }}" placeholder="Contoh: 0838-3167-1252">
-                    </div>
-                    <div class="col-md-6 form-group">
-                        <label for="email">Email</label>
-                        <input type="email" class="form-control" id="email" name="email"
-                            value="{{ old('email', $profile->email) }}">
-                    </div>
-                    <div class="col-md-6 form-group">
-                        <label for="office_hours_weekday">Jam Pelayanan Hari Kerja</label>
-                        <input type="text" class="form-control" id="office_hours_weekday" name="office_hours_weekday"
-                            value="{{ old('office_hours_weekday', $profile->office_hours_weekday) }}"
-                            placeholder="Contoh: Senin – Kamis 08.00 – 16.00 WITA">
-                    </div>
-                    <div class="col-md-6 form-group">
-                        <label for="office_hours_weekend">Jam Pelayanan Akhir Pekan</label>
-                        <input type="text" class="form-control" id="office_hours_weekend" name="office_hours_weekend"
-                            value="{{ old('office_hours_weekend', $profile->office_hours_weekend) }}"
-                            placeholder="Contoh: Jumat – Sabtu 08.00 – 11.00 WITA">
-                    </div>
-                    <div class="col-md-12 form-group">
-                        <label for="map_embed">URL Embed Peta (Google Maps)</label>
-                        <textarea class="form-control" id="map_embed" name="map_embed" rows="3"
-                            placeholder="Tempel URL embed dari Google Maps. Kosongkan untuk peta otomatis berdasarkan alamat.">{{ old('map_embed', $profile->map_embed) }}</textarea>
-                    </div>
+            <div class="ak-card-body grid grid-cols-1 gap-5 md:grid-cols-2">
+                <div class="md:col-span-2">
+                    <label for="address" class="ak-label">Alamat Kantor Desa</label>
+                    <input type="text" id="address" name="address" value="{{ old('address', $profile->address) }}"
+                        class="ak-input @error('address') ak-input-error @enderror">
+                    @error('address')
+                        <p class="ak-error">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="phone" class="ak-label">Telepon / WhatsApp</label>
+                    <input type="text" id="phone" name="phone" value="{{ old('phone', $profile->phone) }}"
+                        class="ak-input @error('phone') ak-input-error @enderror" placeholder="0838-3167-1252">
+                    @error('phone')
+                        <p class="ak-error">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="email" class="ak-label">Email</label>
+                    <input type="email" id="email" name="email" value="{{ old('email', $profile->email) }}"
+                        class="ak-input @error('email') ak-input-error @enderror">
+                    @error('email')
+                        <p class="ak-error">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="office_hours_weekday" class="ak-label">Jam Pelayanan Hari Kerja</label>
+                    <input type="text" id="office_hours_weekday" name="office_hours_weekday"
+                        value="{{ old('office_hours_weekday', $profile->office_hours_weekday) }}"
+                        class="ak-input @error('office_hours_weekday') ak-input-error @enderror"
+                        placeholder="Senin – Kamis 08.00 – 16.00 WITA">
+                    @error('office_hours_weekday')
+                        <p class="ak-error">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="office_hours_weekend" class="ak-label">Jam Pelayanan Akhir Pekan</label>
+                    <input type="text" id="office_hours_weekend" name="office_hours_weekend"
+                        value="{{ old('office_hours_weekend', $profile->office_hours_weekend) }}"
+                        class="ak-input @error('office_hours_weekend') ak-input-error @enderror"
+                        placeholder="Jumat – Sabtu 08.00 – 11.00 WITA">
+                    @error('office_hours_weekend')
+                        <p class="ak-error">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div class="md:col-span-2">
+                    <label for="map_embed" class="ak-label">URL Embed Peta (Google Maps)</label>
+                    <textarea id="map_embed" name="map_embed" rows="3"
+                        class="ak-input @error('map_embed') ak-input-error @enderror"
+                        placeholder="Tempel URL embed dari Google Maps. Kosongkan untuk peta otomatis berdasarkan alamat.">{{ old('map_embed', $profile->map_embed) }}</textarea>
+                    @error('map_embed')
+                        <p class="ak-error">{{ $message }}</p>
+                    @enderror
                 </div>
             </div>
         </div>
 
-        <button type="submit" class="btn btn-primary mb-4">
-            <i class="fas fa-save"></i> Simpan Perubahan
-        </button>
+        <div class="flex flex-wrap items-center gap-3">
+            <button type="submit" class="ak-btn ak-btn-primary">
+                <i class="fas fa-save"></i> Simpan Perubahan
+            </button>
+            <a href="/dashboard" class="ak-btn ak-btn-secondary">Kembali</a>
+        </div>
     </form>
 @endsection

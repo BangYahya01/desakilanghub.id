@@ -1,75 +1,47 @@
 @extends('layouts.app')
 
+@section('title', 'Ubah Password')
+
 @section('content')
-    <!-- Page Heading -->
-    <div class="d-sm-flex align-items-center justify-content-between mb-4">
-        <h1 class="h3 mb-0 text-gray-800">Ubah Password</h1>
+    <div class="mb-6">
+        <h1 class="text-2xl font-bold tracking-tight text-gray-900">Ubah Password</h1>
+        <p class="mt-1 text-sm text-gray-500">Gunakan kombinasi password yang kuat dan mudah Anda ingat.</p>
     </div>
 
-    <div class="row">
-        <div class="col">
-            <form action="/change-password" method="post">
+    <div class="ak-card max-w-xl">
+        <div class="ak-card-body">
+            <form action="/change-password" method="POST" class="space-y-5">
                 @csrf
                 @method('POST')
 
-                <div class="card">
-                    <div class="card-body"></div>
+                <div>
+                    <label for="old_password" class="ak-label">Password Lama</label>
+                    <input type="password" id="old_password" name="old_password"
+                        class="ak-input @error('old_password') ak-input-error @enderror"
+                        autocomplete="current-password" required>
+                    @error('old_password')
+                        <p class="ak-error">{{ $message }}</p>
+                    @enderror
+                </div>
 
-                    <div class="form-group mb-3">
-                        <label for="old_password"> Password Lama</label>
-                        <input type="password" name="old_password" id="old_password"
-                            class="form-control @error('old_password') is-invalid @enderror">
-                        @error('old_password')
-                            <span class="invalid-feedback">
-                                {{ $message }}
-                            </span>
-                        @enderror
-                    </div>
-                    <div class="form-group mb-3">
-                        <label for="new_password"> Password Baru</label>
-                        <input type="password" name="new_password" id="new_password"
-                            class="form-control @error('new_password') is-invalid @enderror">
-                        @error('new_password')
-                            <span class="invalid-feedback">
-                                {{ $message }}
-                            </span>
-                        @enderror
-                    </div>
-                    <div class="card-footer">
-                        <div class="d-flex justify-content-end" style="gap: 10px;">
-                            <a href="/dashboard" class="btn btn-secondary">Kembali</a>
-                            <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
-                        </div>
-                    </div>
+                <div>
+                    <label for="new_password" class="ak-label">Password Baru</label>
+                    <input type="password" id="new_password" name="new_password"
+                        class="ak-input @error('new_password') ak-input-error @enderror"
+                        autocomplete="new-password" required>
+                    <p class="ak-help">Minimal 8 karakter.</p>
+                    @error('new_password')
+                        <p class="ak-error">{{ $message }}</p>
+                    @enderror
+                </div>
 
+                <div class="flex flex-wrap items-center justify-end gap-3 border-t border-gray-100 pt-5">
+                    <a href="/dashboard" class="ak-btn ak-btn-secondary">Kembali</a>
+                    <button type="submit" class="ak-btn ak-btn-primary">
+                        <i class="fas fa-key"></i> Simpan Perubahan
+                    </button>
                 </div>
             </form>
         </div>
     </div>
-@endsection
-
-@section('scripts')
-    {{-- SWEETALERT SUCCESS --}}
-    @if (session('success'))
-        <script>
-            Swal.fire({
-                icon: 'success',
-                title: 'Berhasil!',
-                text: '{{ session('success') }}',
-                timer: 2000,
-                showConfirmButton: false
-            });
-        </script>
-    @endif
-    @if (session('error'))
-        <script>
-            Swal.fire({
-                icon: 'error',
-                title: 'Berhasil!',
-                text: '{{ session('error') }}',
-                timer: 2000,
-                showConfirmButton: false
-            });
-        </script>
-    @endif
 @endsection

@@ -183,7 +183,7 @@
                                 <img src="{{ asset($item->image_path) }}" alt="{{ $item->title }}"
                                     class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">
                             @else
-                                <img src="{{ asset('template/img/undraw_posting_photo.svg') }}" alt="Berita Desa Kilang"
+                                <img src="{{ asset('img/undraw_posting_photo.svg') }}" alt="Berita Desa Kilang"
                                     class="h-full w-full object-cover p-6 transition-transform duration-300 group-hover:scale-105">
                             @endif
                         </div>

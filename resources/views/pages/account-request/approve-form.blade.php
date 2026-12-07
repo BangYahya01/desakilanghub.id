@@ -1,220 +1,193 @@
 @extends('layouts.app')
 
+@section('title', 'Setujui Akun & Tambah Penduduk')
+
 @section('content')
-<!-- Page Heading -->
-<div class="d-sm-flex align-items-center justify-content-between mb-4">
-    <h1 class="h3 mb-0 text-gray-800">Setujui Akun & Tambah Data Penduduk</h1>
-</div>
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold tracking-tight text-gray-900">Setujui Akun &amp; Tambah Penduduk</h1>
+            <p class="mt-1 text-sm text-gray-500">Lengkapi data penduduk agar akun warga dapat digunakan untuk aduan.</p>
+        </div>
+        <a href="/account-request" class="ak-btn ak-btn-secondary">
+            <i class="fas fa-arrow-left"></i> Kembali
+        </a>
+    </div>
 
-{{-- Flash Messages --}}
-@if (session('error'))
-<div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
-    {{ session('error') }}
-    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-</div>
-@endif
+    @if ($existingResident)
+        <div class="mb-6 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-amber-800">
+            <i class="fas fa-triangle-exclamation mt-0.5 text-amber-500"></i>
+            <p class="text-sm">
+                <strong>Peringatan:</strong> sudah ada data penduduk dengan nama
+                "{{ $existingResident->name }}". Pastikan data yang akan ditambahkan berbeda atau gunakan data yang sudah ada.
+            </p>
+        </div>
+    @endif
 
-@if($existingResident)
-<div class="alert alert-warning">
-    <i class="fas fa-exclamation-triangle"></i>
-    <strong>Peringatan:</strong> Sudah ada data penduduk dengan nama "{{ $existingResident->name }}".
-    Pastikan data yang akan ditambahkan berbeda atau gunakan data yang sudah ada.
-</div>
-@endif
-
-<div class="row">
-    <div class="col-12 mb-3">
-        <div class="card">
-            <div class="card-header bg-primary text-white">
-                <h5 class="mb-0">Informasi Akun</h5>
+    <div class="ak-card mb-6">
+        <div class="ak-card-head">
+            <h2 class="ak-card-title">Informasi Akun</h2>
+            <span class="ak-badge ak-badge-warning">{{ ucfirst($user->status) }}</span>
+        </div>
+        <div class="ak-card-body grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-wide text-gray-400">Nama</p>
+                <p class="mt-1 font-semibold text-gray-900">{{ $user->name }}</p>
             </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-6">
-                        <p><strong>Nama:</strong> {{ $user->name }}</p>
-                        <p><strong>Email:</strong> {{ $user->email }}</p>
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-wide text-gray-400">Email</p>
+                <p class="mt-1 text-gray-700">{{ $user->email }}</p>
+            </div>
+        </div>
+    </div>
+
+    <form action="/user/{{ $user->id }}/approve" method="POST">
+        @csrf
+
+        <div class="ak-card">
+            <div class="ak-card-head">
+                <h2 class="ak-card-title">Data Penduduk</h2>
+            </div>
+            <div class="ak-card-body">
+                <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                    <div>
+                        <label for="nik" class="ak-label">NIK <span class="text-red-500">*</span></label>
+                        <input type="text" id="nik" name="nik" maxlength="16" inputmode="numeric"
+                            value="{{ old('nik') }}"
+                            class="ak-input font-mono tracking-wide @error('nik') ak-input-error @enderror"
+                            placeholder="Masukkan 16 digit NIK" required>
+                        @error('nik')
+                            <p class="ak-error">{{ $message }}</p>
+                        @enderror
                     </div>
-                    <div class="col-md-6">
-                        <p><strong>Status:</strong>
-                            <span class="badge bg-warning">{{ ucfirst($user->status) }}</span>
-                        </p>
+
+                    <div>
+                        <label for="name" class="ak-label">Nama Lengkap <span class="text-red-500">*</span></label>
+                        <input type="text" id="name" name="name" maxlength="100"
+                            value="{{ old('name', $user->name) }}"
+                            class="ak-input @error('name') ak-input-error @enderror" required>
+                        @error('name')
+                            <p class="ak-error">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label for="gender" class="ak-label">Jenis Kelamin <span class="text-red-500">*</span></label>
+                        <select id="gender" name="gender" class="ak-input @error('gender') ak-input-error @enderror" required>
+                            <option value="">-- Pilih Jenis Kelamin --</option>
+                            <option value="male" {{ old('gender') == 'male' ? 'selected' : '' }}>Laki-laki</option>
+                            <option value="female" {{ old('gender') == 'female' ? 'selected' : '' }}>Perempuan</option>
+                        </select>
+                        @error('gender')
+                            <p class="ak-error">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label for="birth_date" class="ak-label">Tanggal Lahir <span class="text-red-500">*</span></label>
+                        <input type="date" id="birth_date" name="birth_date" value="{{ old('birth_date') }}"
+                            class="ak-input @error('birth_date') ak-input-error @enderror" required>
+                        @error('birth_date')
+                            <p class="ak-error">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label for="birth_place" class="ak-label">Tempat Lahir <span class="text-red-500">*</span></label>
+                        <input type="text" id="birth_place" name="birth_place" maxlength="100"
+                            value="{{ old('birth_place') }}"
+                            class="ak-input @error('birth_place') ak-input-error @enderror" required>
+                        @error('birth_place')
+                            <p class="ak-error">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label for="address" class="ak-label">Alamat <span class="text-red-500">*</span></label>
+                        <textarea id="address" name="address" rows="3" maxlength="700"
+                            class="ak-input @error('address') ak-input-error @enderror" required>{{ old('address') }}</textarea>
+                        @error('address')
+                            <p class="ak-error">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label for="religion" class="ak-label">Agama</label>
+                        <select id="religion" name="religion" class="ak-input @error('religion') ak-input-error @enderror">
+                            <option value="">-- Pilih Agama --</option>
+                            @foreach (['Islam', 'Kristen', 'Katholik', 'Hindu', 'Budha', 'Konghucu', 'Lainnya'] as $religion)
+                                <option value="{{ $religion }}"
+                                    {{ old('religion') == $religion ? 'selected' : '' }}>{{ $religion }}</option>
+                            @endforeach
+                        </select>
+                        @error('religion')
+                            <p class="ak-error">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label for="marital_status" class="ak-label">Status Perkawinan <span class="text-red-500">*</span></label>
+                        <select id="marital_status" name="marital_status"
+                            class="ak-input @error('marital_status') ak-input-error @enderror" required>
+                            <option value="">-- Pilih Status --</option>
+                            @foreach (['single' => 'Belum Menikah', 'married' => 'Menikah', 'divorced' => 'Cerai', 'widowed' => 'Janda/Duda'] as $value => $label)
+                                <option value="{{ $value }}"
+                                    {{ old('marital_status') == $value ? 'selected' : '' }}>{{ $label }}</option>
+                            @endforeach
+                        </select>
+                        @error('marital_status')
+                            <p class="ak-error">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label for="occupation" class="ak-label">Pekerjaan</label>
+                        <input type="text" id="occupation" name="occupation" maxlength="100"
+                            value="{{ old('occupation') }}"
+                            class="ak-input @error('occupation') ak-input-error @enderror">
+                        @error('occupation')
+                            <p class="ak-error">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label for="phone" class="ak-label">Telepon</label>
+                        <input type="text" id="phone" name="phone" maxlength="15" inputmode="numeric"
+                            value="{{ old('phone') }}" class="ak-input @error('phone') ak-input-error @enderror"
+                            placeholder="08xxxxxxxxxx">
+                        @error('phone')
+                            <p class="ak-error">{{ $message }}</p>
+                        @enderror
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-</div>
 
-<div class="row">
-    <div class="col">
-        <form action="/user/{{ $user->id }}/approve" method="POST">
-            @csrf
-
-            <div class="card shadow">
-                <div class="card-header bg-success text-white">
-                    <h5 class="mb-0">Data Penduduk</h5>
-                </div>
-                <div class="card-body">
-                    <div class="form-group mb-3">
-                        <label for="nik">NIK <span class="text-danger">*</span></label>
-                        <input type="text" name="nik" id="nik" maxlength="16"
-                            class="form-control @error('nik') is-invalid @enderror"
-                            value="{{ old('nik') }}"
-                            placeholder="Masukkan 16 digit NIK" required>
-                        @error('nik')
-                        <span class="invalid-feedback">{{ $message }}</span>
-                        @enderror
-                    </div>
-
-                    <div class="form-group mb-3">
-                        <label for="name">Nama Lengkap <span class="text-danger">*</span></label>
-                        <input type="text" name="name" id="name" maxlength="100"
-                            class="form-control @error('name') is-invalid @enderror"
-                            value="{{ old('name', $user->name) }}" required>
-                        @error('name')
-                        <span class="invalid-feedback">{{ $message }}</span>
-                        @enderror
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group mb-3">
-                                <label for="gender">Jenis Kelamin <span class="text-danger">*</span></label>
-                                <select name="gender" id="gender"
-                                    class="form-control @error('gender') is-invalid @enderror" required>
-                                    <option value="">-- Pilih Jenis Kelamin --</option>
-                                    <option value="male" {{ old('gender') == 'male' ? 'selected' : '' }}>Laki-Laki</option>
-                                    <option value="female" {{ old('gender') == 'female' ? 'selected' : '' }}>Perempuan</option>
-                                </select>
-                                @error('gender')
-                                <span class="invalid-feedback">{{ $message }}</span>
-                                @enderror
-                            </div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <div class="form-group mb-3">
-                                <label for="birth_date">Tanggal Lahir <span class="text-danger">*</span></label>
-                                <input type="date" name="birth_date" id="birth_date"
-                                    class="form-control @error('birth_date') is-invalid @enderror"
-                                    value="{{ old('birth_date') }}" required>
-                                @error('birth_date')
-                                <span class="invalid-feedback">{{ $message }}</span>
-                                @enderror
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="form-group mb-3">
-                        <label for="birth_place">Tempat Lahir <span class="text-danger">*</span></label>
-                        <input type="text" name="birth_place" id="birth_place" maxlength="100"
-                            class="form-control @error('birth_place') is-invalid @enderror"
-                            value="{{ old('birth_place') }}" required>
-                        @error('birth_place')
-                        <span class="invalid-feedback">{{ $message }}</span>
-                        @enderror
-                    </div>
-
-                    <div class="form-group mb-3">
-                        <label for="address">Alamat <span class="text-danger">*</span></label>
-                        <textarea name="address" id="address" rows="4" maxlength="700"
-                            class="form-control @error('address') is-invalid @enderror" required>{{ old('address') }}</textarea>
-                        @error('address')
-                        <span class="invalid-feedback">{{ $message }}</span>
-                        @enderror
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group mb-3">
-                                <label for="religion">Agama</label>
-                                <select name="religion" id="religion"
-                                    class="form-control @error('religion') is-invalid @enderror">
-                                    <option value="">-- Pilih Agama --</option>
-                                    <option value="Islam" {{ old('religion') == 'Islam' ? 'selected' : '' }}>Islam</option>
-                                    <option value="Kristen" {{ old('religion') == 'Kristen' ? 'selected' : '' }}>Kristen</option>
-                                    <option value="Katholik" {{ old('religion') == 'Katholik' ? 'selected' : '' }}>Katholik</option>
-                                    <option value="Hindu" {{ old('religion') == 'Hindu' ? 'selected' : '' }}>Hindu</option>
-                                    <option value="Budha" {{ old('religion') == 'Budha' ? 'selected' : '' }}>Budha</option>
-                                    <option value="Konghucu" {{ old('religion') == 'Konghucu' ? 'selected' : '' }}>Konghucu</option>
-                                    <option value="Lainnya" {{ old('religion') == 'Lainnya' ? 'selected' : '' }}>Lainnya</option>
-                                </select>
-                                @error('religion')
-                                <span class="invalid-feedback">{{ $message }}</span>
-                                @enderror
-                            </div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <div class="form-group mb-3">
-                                <label for="marital_status">Status Perkawinan <span class="text-danger">*</span></label>
-                                <select name="marital_status" id="marital_status"
-                                    class="form-control @error('marital_status') is-invalid @enderror" required>
-                                    <option value="">-- Pilih Status --</option>
-                                    <option value="single" {{ old('marital_status') == 'single' ? 'selected' : '' }}>Belum Menikah</option>
-                                    <option value="married" {{ old('marital_status') == 'married' ? 'selected' : '' }}>Menikah</option>
-                                    <option value="divorced" {{ old('marital_status') == 'divorced' ? 'selected' : '' }}>Cerai</option>
-                                    <option value="widowed" {{ old('marital_status') == 'widowed' ? 'selected' : '' }}>Janda/Duda</option>
-                                </select>
-                                @error('marital_status')
-                                <span class="invalid-feedback">{{ $message }}</span>
-                                @enderror
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group mb-3">
-                                <label for="occupation">Pekerjaan</label>
-                                <input type="text" name="occupation" id="occupation" maxlength="100"
-                                    class="form-control @error('occupation') is-invalid @enderror"
-                                    value="{{ old('occupation') }}">
-                                @error('occupation')
-                                <span class="invalid-feedback">{{ $message }}</span>
-                                @enderror
-                            </div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <div class="form-group mb-3">
-                                <label for="phone">Telepon</label>
-                                <input type="text" name="phone" id="phone" maxlength="15"
-                                    class="form-control @error('phone') is-invalid @enderror"
-                                    value="{{ old('phone') }}" placeholder="08xxxxxxxxxx">
-                                @error('phone')
-                                <span class="invalid-feedback">{{ $message }}</span>
-                                @enderror
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="card-footer d-flex justify-content-end" style="gap: 10px;">
-                    <a href="/account-request" class="btn btn-secondary">Batal</a>
-                    <button type="submit" class="btn btn-success">
-                        <i class="fas fa-check"></i> Setujui Akun & Simpan Data Penduduk
-                    </button>
-                </div>
-            </div>
-        </form>
-    </div>
-</div>
-
-<script>
-    // Validasi NIK hanya angka dan 16 digit
-    document.getElementById('nik').addEventListener('input', function(e) {
-        this.value = this.value.replace(/[^0-9]/g, '');
-        if (this.value.length > 16) {
-            this.value = this.value.slice(0, 16);
-        }
-    });
-
-    // Validasi phone hanya angka
-    document.getElementById('phone').addEventListener('input', function(e) {
-        this.value = this.value.replace(/[^0-9]/g, '');
-    });
-</script>
-
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+            <button type="submit" class="ak-btn ak-btn-primary">
+                <i class="fas fa-check"></i> Setujui Akun &amp; Simpan Penduduk
+            </button>
+            <a href="/account-request" class="ak-btn ak-btn-secondary">Batal</a>
+        </div>
+    </form>
 @endsection
+
+@push('scripts')
+    <script>
+        (function () {
+            var nik = document.getElementById('nik');
+            var phone = document.getElementById('phone');
+
+            if (nik) {
+                nik.addEventListener('input', function () {
+                    this.value = this.value.replace(/[^0-9]/g, '').slice(0, 16);
+                });
+            }
+
+            if (phone) {
+                phone.addEventListener('input', function () {
+                    this.value = this.value.replace(/[^0-9]/g, '');
+                });
+            }
+        })();
+    </script>
+@endpush

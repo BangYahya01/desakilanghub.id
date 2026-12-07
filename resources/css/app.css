@@ -1,6 +1,4 @@
-@layer theme, base, components;
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css";
+@import "tailwindcss";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -12,620 +10,128 @@
         "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-body {
-    font-family: var(--font-sans);
-    background-color: #ffffff;
-}
+@layer base {
+    body {
+        font-family: var(--font-sans);
+        background-color: #f6f7f9;
+        color: #1f2937;
+    }
 
-/* ============================================================
-   Modern Admin Shell — DESA KILANG
-   Flat & minimalis: putih, border tipis #E5E7EB, aksen hijau #22C55E.
-   ============================================================ */
-
-/* Area konten utama — latar terang #F8F9FA (referensi premium) */
-#wrapper #content-wrapper {
-    background-color: #f8f9fa !important;
-}
-
-#content .container-fluid {
-    padding: 2rem 1.5rem !important; /* 32px 24px */
-}
-
-/* Sidebar putih, border kanan tipis, lebar 240px */
-.sidebar {
-    background-color: #ffffff !important;
-    background-image: none !important;
-    border-right: 1px solid #e5e7eb;
-}
-
-@media (min-width: 768px) {
-    .sidebar {
-        width: 15rem !important;
+    a {
+        color: inherit;
+        text-decoration: none;
     }
 }
 
-.sidebar .sidebar-brand {
-    color: #111827;
-    border-bottom: 1px solid #e5e7eb;
-}
-
-.sidebar .sidebar-brand .sidebar-brand-text {
-    font-size: 1.05rem;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    color: #111827;
-}
-
-.sidebar .sidebar-brand i {
-    color: #16a34a;
-    font-size: 1.25rem;
-}
-
-.sidebar .sidebar-divider {
-    border-top: 1px solid #e5e7eb;
-    border-bottom: none;
-}
-
-/* Navigasi */
-.sidebar .navbar-nav {
-    flex: 1;
-}
-
-.sidebar .nav-item {
-    margin: 0.125rem 0.75rem;
-}
-
-.sidebar .nav-item .nav-link {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    padding: 0.625rem 1rem; /* 10px 16px */
-    border-radius: 0.75rem; /* 12px — menu item rounded */
-    position: relative;
-    color: #374151;
-    font-size: 0.875rem; /* 14px */
-    font-weight: 500;
-    transition: all 0.15s ease;
-}
-
-.sidebar .nav-item .nav-link i {
-    width: 1.25rem;
-    margin: 0;
-    font-size: 0.875rem;
-    text-align: center;
-    color: #6b7280;
-    transition: color 0.15s ease;
-}
-
-.sidebar .nav-item .nav-link span {
-    display: inline !important;
-    font-size: 0.875rem !important;
-    line-height: 1.5;
-}
-
-.sidebar .nav-item .nav-link:hover {
-    color: #111827;
-    background: #f9fafb;
-}
-
-.sidebar .nav-item .nav-link:hover i {
-    color: #6b7280;
-}
-
-.sidebar .nav-item.active .nav-link {
-    color: #16a34a;
-    background: rgba(34, 197, 94, 0.08);
-    font-weight: 600;
-}
-
-/* Indikator hijau vertikal di kiri item menu aktif */
-.sidebar .nav-item.active .nav-link::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 3px;
-    height: 55%;
-    border-radius: 9999px;
-    background: #22c55e;
-}
-
-.sidebar .nav-item.active .nav-link i {
-    color: #16a34a;
-}
-
-/* Heading grup menu (Menu Utama / Layanan Warga / Pengaturan) */
-.sidebar .sidebar-heading {
-    display: block;
-    margin: 1rem 1.25rem 0.125rem;
-    padding: 0.75rem 0 0.25rem;
-    border-top: 1px solid #f3f4f6;
-    color: #9ca3af;
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
-.sidebar .sidebar-heading:first-of-type {
-    margin-top: 0.75rem;
-    border-top: 0;
-    padding-top: 0;
-}
-
-/* Tombol toggle dropdown sub-menu (Pelayanan & Keuangan) */
-.sidebar .nav-link.sidebar-toggle {
-    width: 100%;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-}
-
-.sidebar .nav-link.sidebar-toggle:focus-visible {
-    outline: 2px solid rgba(34, 197, 94, 0.5);
-    outline-offset: 2px;
-}
-
-/* Sub-menu (collapse lama — dipertahankan untuk kompatibilitas) */
-.sidebar .nav-item .collapse .collapse-inner,
-.sidebar .nav-item .collapsing .collapse-inner {
-    background-color: transparent !important;
-    box-shadow: none;
-}
-
-.sidebar .collapse-inner .collapse-item {
-    color: #374151;
-    font-size: 0.8125rem;
-    border-radius: 0.5rem;
-    margin: 0 0.5rem;
-    padding: 0.5rem 0.875rem;
-    white-space: nowrap;
-}
-
-.sidebar .collapse-inner .collapse-item.active {
-    background-color: rgba(34, 197, 94, 0.08);
-    color: #16a34a;
-    font-weight: 600;
-}
-
-.sidebar .collapse-inner .collapse-item:hover {
-    background-color: #f9fafb;
-    color: #111827;
-}
-
-.sidebar .collapse-inner .collapse-item:active {
-    background-color: rgba(34, 197, 94, 0.08);
-    color: #16a34a;
-}
-
-/* Toggle sidebar */
-.sidebar #sidebarToggle {
-    background-color: #e5e7eb;
-    width: 1.75rem;
-    height: 1.75rem;
-}
-
-.sidebar #sidebarToggle:hover {
-    background-color: #d1d5db;
-}
-
-/* Profil admin di bawah sidebar */
-.dk-sidebar-profile {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin: auto 0.75rem 0.75rem;
-    padding: 0.625rem 0.75rem;
-    border-radius: 0.75rem;
-    background: #f9fafb;
-    border: 1px solid #e5e7eb;
-}
-
-.dk-sidebar-profile .dk-avatar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 2rem; /* 32px */
-    height: 2rem;
-    border-radius: 9999px;
-    background: #f3f4f6;
-    color: #111827;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-}
-
-.dk-sidebar-profile p {
-    margin: 0;
-    line-height: 1.25;
-}
-
-.dk-sidebar-profile .dk-name {
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: #111827;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.dk-sidebar-profile .dk-role {
-    font-size: 0.6875rem;
-    color: #6b7280;
-}
-
-.dk-sidebar-profile a {
-    flex-shrink: 0;
-    font-size: 0.875rem;
-    color: #6b7280;
-}
-
-.dk-sidebar-profile a:hover {
-    color: #16a34a;
-}
-
-/* Topbar / Header */
-.topbar {
-    box-shadow: none !important;
-    border-bottom: 1px solid #e5e7eb;
-    background-color: #ffffff !important;
-}
-
-.topbar .navbar-search .form-control {
-    background-color: #ffffff !important;
-    border: 1px solid #e5e7eb;
-    border-right: 0;
-    border-radius: 9999px 0 0 9999px;
-    font-size: 0.875rem;
-    color: #374151;
-    padding: 0.5rem 1rem;
-}
-
-.topbar .navbar-search .form-control:focus {
-    background-color: #ffffff !important;
-    border-color: #22c55e;
-    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.1);
-}
-
-.topbar .navbar-search .input-group-append .btn {
-    background-color: #22c55e;
-    border-color: #22c55e;
-    border-radius: 0 9999px 9999px 0;
-}
-
-.topbar .navbar-search .input-group-append .btn:hover {
-    background-color: #16a34a;
-    border-color: #16a34a;
-}
-
-.topbar .topbar-divider {
-    border-color: #e5e7eb !important;
-}
-
-.topbar .img-profile {
-    width: 2rem; /* 32px */
-    height: 2rem;
-    object-fit: cover;
-    border: 1px solid #e5e7eb;
-    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
-}
-
-/* Footer */
-footer.sticky-footer {
-    background-color: #ffffff;
-    border-top: 1px solid #e5e7eb;
-}
-
-footer.sticky-footer .copyright {
-    color: #6b7280;
-}
-
 /* ============================================================
-   STRICT COLOR PALETTE ENFORCEMENT — EMERALD & CHARCOAL ONLY
-   ------------------------------------------------------------
-   Remaps every legacy SB Admin 2 / Bootstrap accent (blue,
-   indigo, info-cyan) to the Desa Kilang mandate:
-     • primary / safe / success  -> emerald  (#059669 / #047857)
-     • secondary / waiting       -> slate / charcoal (#1f2937 / #111827)
-     • danger / delete           -> red (kept, allowed)
-   No blue, indigo, purple, violet or sky classes are permitted.
+   Admin UI kit — Desa Kilang
+   Konsisten: putih, border tipis, aksen emerald + charcoal.
    ============================================================ */
 
-/* --- Base link color (SB Admin default was #4e73df blue) --- */
-a {
-    color: #047857;
+@utility ak-card {
+    @apply rounded-2xl border border-gray-100 bg-white shadow-sm;
 }
 
-a:hover {
-    color: #065f46;
+@utility ak-card-head {
+    @apply flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 px-5 py-4 sm:px-6;
 }
 
-/* --- Solid action buttons --------------------------------------------- */
-.btn-primary {
-    background-color: #059669 !important;
-    border-color: #059669 !important;
-    color: #ffffff !important;
+@utility ak-card-title {
+    @apply text-sm font-bold text-gray-900;
 }
 
-.btn-primary:hover,
-.btn-primary:focus,
-.btn-primary:active,
-.btn-primary:not(:disabled):not(.disabled):active {
-    background-color: #047857 !important;
-    border-color: #047857 !important;
-    color: #ffffff !important;
-    box-shadow: 0 0 0 0.2rem rgba(5, 150, 105, 0.25) !important;
+@utility ak-card-body {
+    @apply p-5 sm:p-6;
 }
 
-.btn-success {
-    background-color: #059669 !important;
-    border-color: #059669 !important;
-    color: #ffffff !important;
+@utility ak-label {
+    @apply mb-1.5 block text-xs font-semibold text-gray-600;
 }
 
-.btn-success:hover,
-.btn-success:focus,
-.btn-success:active,
-.btn-success:not(:disabled):not(.disabled):active {
-    background-color: #047857 !important;
-    border-color: #047857 !important;
-    color: #ffffff !important;
-    box-shadow: 0 0 0 0.2rem rgba(5, 150, 105, 0.25) !important;
+@utility ak-input {
+    @apply w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition-all focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30;
 }
 
-/* Secondary states -> premium charcoal, never blue */
-.btn-info {
-    background-color: #1f2937 !important;
-    border-color: #1f2937 !important;
-    color: #ffffff !important;
+@utility ak-input-error {
+    @apply border-red-300 focus:border-red-400 focus:ring-red-300/30;
 }
 
-.btn-info:hover,
-.btn-info:focus,
-.btn-info:active,
-.btn-info:not(:disabled):not(.disabled):active {
-    background-color: #111827 !important;
-    border-color: #111827 !important;
-    color: #ffffff !important;
-    box-shadow: 0 0 0 0.2rem rgba(17, 24, 39, 0.2) !important;
+@utility ak-help {
+    @apply mt-1 text-xs text-gray-400;
 }
 
-.btn-warning {
-    background-color: #334155 !important;
-    border-color: #334155 !important;
-    color: #ffffff !important;
+@utility ak-error {
+    @apply mt-1 text-xs font-medium text-red-500;
 }
 
-.btn-warning:hover,
-.btn-warning:focus,
-.btn-warning:active,
-.btn-warning:not(:disabled):not(.disabled):active {
-    background-color: #1e293b !important;
-    border-color: #1e293b !important;
-    color: #ffffff !important;
+@utility ak-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60;
 }
 
-/* Danger stays red (explicitly allowed for delete/destructive actions) */
-.btn-danger {
-    background-color: #dc2626 !important;
-    border-color: #dc2626 !important;
-    color: #ffffff !important;
+@utility ak-btn-primary {
+    @apply bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 focus:ring-emerald-500/40;
 }
 
-.btn-danger:hover,
-.btn-danger:focus,
-.btn-danger:active {
-    background-color: #b91c1c !important;
-    border-color: #b91c1c !important;
-    color: #ffffff !important;
+@utility ak-btn-secondary {
+    @apply border border-gray-200 bg-white text-gray-600 hover:bg-gray-50 hover:text-gray-900 focus:ring-gray-300/40;
 }
 
-.btn-outline-primary {
-    color: #047857 !important;
-    border-color: #059669 !important;
+@utility ak-btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700 focus:ring-red-500/40;
 }
 
-.btn-outline-primary:hover,
-.btn-outline-primary:focus {
-    background-color: #059669 !important;
-    border-color: #059669 !important;
-    color: #ffffff !important;
+@utility ak-btn-warning {
+    @apply bg-slate-800 text-white hover:bg-slate-900 focus:ring-slate-500/40;
 }
 
-.btn-outline-info {
-    color: #1f2937 !important;
-    border-color: #334155 !important;
+@utility ak-btn-sm {
+    @apply rounded-lg px-3 py-1.5 text-xs;
 }
 
-.btn-outline-info:hover,
-.btn-outline-info:focus {
-    background-color: #1f2937 !important;
-    border-color: #1f2937 !important;
-    color: #ffffff !important;
+@utility ak-icon-btn {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900;
 }
 
-.btn-outline-success {
-    color: #047857 !important;
-    border-color: #059669 !important;
+@utility ak-table {
+    @apply w-full min-w-full text-left text-sm;
 }
 
-.btn-outline-success:hover,
-.btn-outline-success:focus {
-    background-color: #059669 !important;
-    border-color: #059669 !important;
-    color: #ffffff !important;
+@utility ak-table-head {
+    @apply bg-slate-900;
 }
 
-.btn-link {
-    color: #047857 !important;
+@utility ak-th {
+    @apply whitespace-nowrap px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-white;
 }
 
-/* --- Text / background / border / gradient utilities ------------------ */
-.text-primary {
-    color: #047857 !important;
+@utility ak-td {
+    @apply px-5 py-3.5 align-middle text-gray-600;
 }
 
-.text-info {
-    color: #334155 !important;
+@utility ak-row {
+    @apply border-b border-gray-100 transition-colors hover:bg-gray-50/70;
 }
 
-.text-success {
-    color: #059669 !important;
+@utility ak-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset;
 }
 
-.text-warning {
-    color: #0f172a !important;
+@utility ak-badge-success {
+    @apply bg-emerald-50 text-emerald-700 ring-emerald-200;
 }
 
-.bg-primary {
-    background-color: #059669 !important;
+@utility ak-badge-neutral {
+    @apply bg-slate-100 text-slate-700 ring-slate-200;
 }
 
-.bg-info {
-    background-color: #1f2937 !important;
+@utility ak-badge-warning {
+    @apply bg-amber-50 text-amber-700 ring-amber-200;
 }
 
-.bg-success {
-    background-color: #059669 !important;
+@utility ak-badge-danger {
+    @apply bg-red-50 text-red-700 ring-red-200;
 }
 
-.bg-warning {
-    background-color: #334155 !important;
-}
-
-.border-primary {
-    border-color: #059669 !important;
-}
-
-.border-left-primary {
-    border-left: 0.25rem solid #059669 !important;
-}
-
-.border-left-info {
-    border-left: 0.25rem solid #1f2937 !important;
-}
-
-.border-left-success {
-    border-left: 0.25rem solid #059669 !important;
-}
-
-.bg-gradient-primary {
-    background-color: #111827 !important;
-    background-image: linear-gradient(135deg, #1f2937 0%, #0f172a 100%) !important;
-}
-
-/* --- Badges: neutral -> slate, safe -> emerald, danger -> red ---------- */
-.badge {
-    font-weight: 600;
-    letter-spacing: 0.01em;
-}
-
-.badge.bg-primary {
-    background-color: #059669 !important;
-    color: #ffffff !important;
-}
-
-.badge.bg-success {
-    background-color: #059669 !important;
-    color: #ffffff !important;
-}
-
-.badge.bg-info {
-    background-color: #1f2937 !important;
-    color: #ffffff !important;
-}
-
-.badge.bg-warning {
-    background-color: #334155 !important;
-    color: #ffffff !important;
-}
-
-.badge.bg-secondary {
-    background-color: #e2e8f0 !important;
-    color: #1f2937 !important;
-}
-
-.badge-primary,
-.badge-success {
-    background-color: #059669 !important;
-    color: #ffffff !important;
-}
-
-.badge-info,
-.badge-warning,
-.badge-dark {
-    background-color: #1f2937 !important;
-    color: #ffffff !important;
-}
-
-.badge-secondary,
-.badge-light {
-    background-color: #e2e8f0 !important;
-    color: #1f2937 !important;
-}
-
-/* --- Legacy Bootstrap tables: sleek black header, emerald hover ------- */
-.table thead th {
-    background-color: #0f172a !important;
-    background-image: none !important;
-    color: #ffffff !important;
-    border-color: #1f2937 !important;
-    text-align: center;
-}
-
-.table tbody tr:hover {
-    background-color: rgba(16, 185, 129, 0.06) !important;
-}
-
-/* --- Forms: emerald focus rings (was default blue) -------------------- */
-.form-control:focus,
-.form-select:focus,
-select.form-control:focus,
-.custom-select:focus {
-    border-color: #059669 !important;
-    box-shadow: 0 0 0 0.2rem rgba(5, 150, 105, 0.2) !important;
-}
-
-.form-control-user:focus {
-    border-color: #059669 !important;
-    box-shadow: 0 0 8px rgba(5, 150, 105, 0.4) !important;
-}
-
-/* --- Pagination ------------------------------------------------------- */
-.page-link {
-    color: #047857 !important;
-}
-
-.page-link:hover {
-    color: #065f46 !important;
-    background-color: #ecfdf5 !important;
-}
-
-.page-item.active .page-link {
-    background-color: #059669 !important;
-    border-color: #059669 !important;
-    color: #ffffff !important;
-}
-
-/* --- Alerts: keep semantic hue but avoid blue/indigo ------------------ */
-.alert-primary,
-.alert-info {
-    background-color: #ecfdf5 !important;
-    border-color: #a7f3d0 !important;
-    color: #065f46 !important;
-}
-
-/* --- SweetAlert2 global override (default confirm was blue #3085d6) -- */
-.swal2-confirm {
-    background-color: #059669 !important;
-}
-
-.swal2-confirm:hover {
-    background-color: #047857 !important;
-}
-
-.swal2-cancel {
-    background-color: #111827 !important;
+@utility ak-empty {
+    @apply px-6 py-14 text-center text-sm text-gray-500;
 }

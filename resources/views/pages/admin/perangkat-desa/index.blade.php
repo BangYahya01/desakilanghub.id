@@ -1,87 +1,85 @@
 @extends('layouts.app')
 
+@section('title', 'Perangkat Desa')
+
 @section('content')
-    <!-- Page Heading -->
-    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-            <h1 class="h3 mb-0 text-gray-800">Perangkat Desa</h1>
-            <p class="mb-0 text-sm text-gray-500">Data ini tampil pada halaman publik /pemerintah-desa</p>
+            <h1 class="text-2xl font-bold tracking-tight text-gray-900">Perangkat Desa</h1>
+            <p class="mt-1 text-sm text-gray-500">Data ini tampil pada halaman publik <span class="font-medium text-gray-700">/pemerintah-desa</span>.</p>
         </div>
-        <div>
-            <a href="/pemerintah-desa" target="_blank" class="d-none d-sm-inline-block btn btn-sm btn-outline-primary shadow-sm">
-                <i class="fas fa-external-link-alt fa-sm"></i> Lihat Halaman Publik
+        <div class="flex flex-wrap items-center gap-2">
+            <a href="/pemerintah-desa" target="_blank" rel="noopener" class="ak-btn ak-btn-secondary">
+                <i class="fas fa-arrow-up-right-from-square"></i> Halaman Publik
             </a>
-            <a href="/admin/perangkat-desa/create" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
-                <i class="fas fa-plus fa-sm text-white-50"></i> Tambah Perangkat
+            <a href="/admin/perangkat-desa/create" class="ak-btn ak-btn-primary">
+                <i class="fas fa-plus"></i> Tambah Perangkat
             </a>
         </div>
     </div>
 
-    @if (session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
-
-    @if ($errors->any())
-        <div class="alert alert-danger">
-            <ul class="mb-0">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
+    <div class="ak-card overflow-hidden">
+        <div class="ak-card-head">
+            <h2 class="ak-card-title">Daftar Perangkat Desa</h2>
+            <span class="ak-badge ak-badge-neutral">{{ $officials->count() }} orang</span>
         </div>
-    @endif
 
-    <div class="card shadow mb-4">
-        <div class="card-header py-3">
-            <h6 class="m-0 font-weight-bold text-primary">Daftar Perangkat Desa</h6>
-        </div>
-        <div class="card-body">
-            <div class="table-responsive">
-                <table class="table table-bordered" width="100%" cellspacing="0">
-                    <thead>
-                        <tr>
-                            <th>Urutan</th>
-                            <th>Nama</th>
-                            <th>Jabatan</th>
-                            <th>Kategori</th>
-                            <th>Periode</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse ($officials as $official)
-                            <tr>
-                                <td>{{ $official->sort_order }}</td>
-                                <td class="font-weight-bold text-gray-900">
-                                    {{ filled($official->name) ? $official->name : '—' }}
-                                </td>
-                                <td>{{ $official->position }}</td>
-                                <td>{{ $official->category_label }}</td>
-                                <td>{{ $official->period ?? '-' }}</td>
-                                <td>
-                                    <a href="/admin/perangkat-desa/{{ $official->id }}/edit" class="btn btn-warning btn-sm">
-                                        <i class="fas fa-edit"></i>
+        <div class="overflow-x-auto">
+            <table class="ak-table">
+                <thead class="ak-table-head">
+                    <tr>
+                        <th class="ak-th w-20 text-center">Urutan</th>
+                        <th class="ak-th">Nama</th>
+                        <th class="ak-th">Jabatan</th>
+                        <th class="ak-th">Kategori</th>
+                        <th class="ak-th">Periode</th>
+                        <th class="ak-th text-right">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($officials as $official)
+                        <tr class="ak-row">
+                            <td class="ak-td text-center">{{ $official->sort_order }}</td>
+                            <td class="ak-td font-semibold text-gray-900">
+                                {{ filled($official->name) ? $official->name : '—' }}
+                            </td>
+                            <td class="ak-td">{{ $official->position }}</td>
+                            <td class="ak-td">
+                                <span class="ak-badge ak-badge-neutral">{{ $official->category_label }}</span>
+                            </td>
+                            <td class="ak-td">{{ $official->period ?: '-' }}</td>
+                            <td class="ak-td">
+                                <div class="flex items-center justify-end gap-1.5">
+                                    <a href="/admin/perangkat-desa/{{ $official->id }}/edit" title="Ubah"
+                                        class="ak-icon-btn">
+                                        <i class="fas fa-pen text-xs"></i>
                                     </a>
-                                    <form action="/admin/perangkat-desa/{{ $official->id }}" method="POST" class="d-inline"
+                                    <form action="/admin/perangkat-desa/{{ $official->id }}" method="POST"
                                         data-confirm="Yakin ingin menghapus data perangkat ini?">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-danger btn-sm">
-                                            <i class="fas fa-trash"></i>
+                                        <button type="submit" title="Hapus"
+                                            class="ak-icon-btn hover:bg-red-50 hover:text-red-600">
+                                            <i class="fas fa-trash text-xs"></i>
                                         </button>
                                     </form>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="6" class="text-center text-muted py-4">
-                                    Belum ada data perangkat desa. Klik <strong>Tambah Perangkat</strong>.
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" class="ak-empty">
+                                <div
+                                    class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gray-50 ring-1 ring-inset ring-gray-100">
+                                    <i class="fas fa-user-tie text-lg text-gray-300"></i>
+                                </div>
+                                <p class="mt-4 font-semibold text-gray-600">Belum ada data perangkat desa</p>
+                                <p class="mt-1 text-xs text-gray-400">Klik <strong>Tambah Perangkat</strong> untuk menambahkan.</p>
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
     </div>
 @endsection

@@ -1,116 +1,117 @@
-<head>
+<!DOCTYPE html>
+<html lang="id">
 
+<head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>DESA KILANG</title>
+    <title>@yield('title', 'Ruang Kerja') — Desa Kilang</title>
 
-    <!-- Fontawesome -->
-    <link href="{{ asset('template/vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet" type="text/css">
-
-    <!-- Google Fonts -->
-    <link
-        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
-        rel="stylesheet">
-
-    <!-- SB Admin 2 CSS -->
-    <link href="{{ asset('template/css/sb-admin-2.min.css') }}" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="{{ asset('fontawesome/css/all.min.css') }}" rel="stylesheet" type="text/css">
 
     <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Vite (Tailwind utilities + modern shell overrides) -->
     @vite(['resources/css/app.css'])
 
+    @stack('head')
 </head>
 
-<body id="page-top">
-
-    <!-- Page Wrapper -->
-    <div id="wrapper">
-
-        <!-- Sidebar -->
+<body class="min-h-screen bg-[#f6f7f9] text-gray-800 antialiased">
+    <div class="min-h-screen lg:flex">
         @include('layouts.sidebar')
-        <!-- End of Sidebar -->
 
-        <!-- Content Wrapper -->
-        <div id="content-wrapper" class="d-flex flex-column">
+        <div class="flex min-h-screen min-w-0 flex-1 flex-col lg:pl-64">
+            @include('layouts.navbar')
 
-            <!-- Main Content -->
-            <div id="content">
+            <main class="flex-1 px-4 py-6 sm:px-6 lg:px-8">
+                <div class="mx-auto w-full max-w-7xl">
+                    @include('layouts.flash')
 
-                <!-- Topbar -->
-                @include('layouts.navbar')
-                <!-- End of Topbar -->
-
-                <!-- Begin Page Content -->
-                <div class="container-fluid">
                     @yield('content')
                 </div>
-                <!-- /.container-fluid -->
+            </main>
 
-            </div>
-            <!-- End of Main Content -->
-
-            <!-- Footer -->
             @include('layouts.footer')
-            <!-- End of Footer -->
-
-        </div>
-        <!-- End of Content Wrapper -->
-
-    </div>
-    <!-- End of Page Wrapper -->
-
-    <!-- Scroll to Top Button-->
-    <a class="scroll-to-top rounded" href="#page-top">
-        <i class="fas fa-angle-up"></i>
-    </a>
-
-    <!-- Logout Modal-->
-    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <form action="/logout" method="post">
-                @csrf
-                @method('POST')
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="exampleModalLabel">Konfirmasi logout</h5>
-                        <button class="close" type="button" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">×</span>
-                        </button>
-                    </div>
-                    <div class="modal-body">Apakah anda yakin ingin keluar?.</div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" type="button"
-                            data-dismiss="modal">Kembali</button>
-                        <button type="submit" class="btn btn-primary">Logout</button>
-                    </div>
-                </div>
-            </form>
         </div>
     </div>
 
-    <!-- Bootstrap core JavaScript-->
-    <script src="{{ asset('template/vendor/jquery/jquery.min.js') }}"></script>
-    <script src="{{ asset('template/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script>
+        (function () {
+            var sidebar = document.getElementById('admin-sidebar');
+            var backdrop = document.getElementById('admin-backdrop');
+            var toggle = document.getElementById('admin-sidebar-toggle');
+            var close = document.getElementById('admin-sidebar-close');
 
-    <!-- Core plugin JavaScript-->
-    <script src="{{ asset('template/vendor/jquery-easing/jquery.easing.min.js') }}"></script>
+            if (!sidebar) return;
 
-    <!-- Custom scripts for all pages-->
-    <script src="{{ asset('template/js/sb-admin-2.min.js') }}"></script>
+            function setOpen(open) {
+                sidebar.classList.toggle('-translate-x-full', !open);
+                if (backdrop) backdrop.classList.toggle('hidden', !open);
+                document.body.classList.toggle('overflow-hidden', open);
+                if (toggle) toggle.setAttribute('aria-expanded', String(open));
+            }
+
+            if (toggle) toggle.addEventListener('click', function () { setOpen(true); });
+            if (close) close.addEventListener('click', function () { setOpen(false); });
+            if (backdrop) backdrop.addEventListener('click', function () { setOpen(false); });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') setOpen(false);
+            });
+
+            window.addEventListener('resize', function () {
+                if (window.matchMedia('(min-width: 1024px)').matches) setOpen(false);
+            });
+        })();
+
+        (function () {
+            var toggles = document.querySelectorAll('[data-dropdown-toggle]');
+
+            toggles.forEach(function (toggle) {
+                toggle.addEventListener('click', function (event) {
+                    event.preventDefault();
+
+                    var menu = document.getElementById(toggle.getAttribute('data-dropdown-toggle'));
+                    if (!menu) return;
+
+                    var isOpen = !menu.classList.contains('hidden');
+
+                    toggles.forEach(function (other) {
+                        if (other === toggle) return;
+                        var otherMenu = document.getElementById(other.getAttribute('data-dropdown-toggle'));
+                        if (otherMenu) otherMenu.classList.add('hidden');
+                        other.setAttribute('aria-expanded', 'false');
+                    });
+
+                    menu.classList.toggle('hidden', isOpen);
+                    toggle.setAttribute('aria-expanded', String(!isOpen));
+                });
+            });
+
+            document.addEventListener('click', function (event) {
+                toggles.forEach(function (toggle) {
+                    var menu = document.getElementById(toggle.getAttribute('data-dropdown-toggle'));
+                    if (!menu) return;
+                    if (toggle.contains(event.target) || menu.contains(event.target)) return;
+
+                    menu.classList.add('hidden');
+                    toggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+        })();
+    </script>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     @yield('scripts')
+    @stack('scripts')
 
     @vite(['resources/js/app.js'])
-
 </body>
 
 </html>

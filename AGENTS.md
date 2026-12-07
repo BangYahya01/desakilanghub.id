@@ -54,9 +54,13 @@ UI, docs, and business terms are in **Indonesian** — keep user-facing strings 
 - Public pages use Tailwind only (`resources/css/public.css`) and the Blade component
   `resources/views/components/public/nav.blade.php`. React was removed — do not reintroduce it
   for simple navigation.
-- Admin pages still use the legacy SB Admin 2 shell (`public/template/`) during the rebuild.
-  New admin work should use Tailwind utilities; the legacy shell will be removed.
-- Asset paths are lowercase (`template/...`) so they work on case-sensitive Linux hosting.
+- Admin pages use the Tailwind shell in `resources/views/layouts/app.blade.php`
+  (`sidebar.blade.php`, `navbar.blade.php`, `footer.blade.php`, `flash.blade.php`) with styles from
+  `resources/css/app.css`. The legacy SB Admin 2 shell (`public/template/`) has been removed.
+- Admin views share the `ak-*` utilities (`ak-card`, `ak-btn`, `ak-table`, `ak-input`, `ak-badge`, …)
+  defined in `resources/css/app.css`; prefer them over repeated utility strings.
+- Font Awesome is served from `public/fontawesome/`. Asset paths are lowercase so they work on
+  case-sensitive Linux hosting.
 
 ## Deploy
 

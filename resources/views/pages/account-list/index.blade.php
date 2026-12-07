@@ -1,264 +1,110 @@
 @extends('layouts.app')
 
+@section('title', 'Daftar Akun')
+
 @section('content')
-    <div class="d-sm-flex align-items-center justify-content-between mb-4">
-        <h1 class="h3 mb-0 text-gray-800">Daftar Akun Penduduk</h1>
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold tracking-tight text-gray-900">Daftar Akun Penduduk</h1>
+            <p class="mt-1 text-sm text-gray-500">Kelola akun warga yang sudah terdaftar dan aktif.</p>
+        </div>
+        <a href="/account-request" class="ak-btn ak-btn-secondary">
+            <i class="fas fa-user-clock"></i> Permintaan Akun
+        </a>
     </div>
 
-    {{-- Flash Messages --}}
-    @if (session('success'))
-        <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
-            {{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
-
-    @if (session('deleted'))
-        <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
-            {{ session('deleted') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
-
-    <div class="row">
-        <div class="col">
-            <div class="card shadow">
-                <div class="card-body">
-                    <form action="/account-list" method="GET" class="mb-3">
-                        <div class="form-row" style="gap:8px;">
-                            <div class="col-md-4">
-                                <input type="text" name="q" value="{{ request('q') }}" class="form-control"
-                                    placeholder="Cari nama atau email">
-                            </div>
-                            <div class="col-md-3">
-                                <select name="status" class="form-control">
-                                    <option value="">Semua Status</option>
-                                    <option value="approved" {{ request('status') === 'approved' ? 'selected' : '' }}>Aktif
-                                    </option>
-                                    <option value="submitted" {{ request('status') === 'submitted' ? 'selected' : '' }}>
-                                        Menunggu</option>
-                                    <option value="rejected" {{ request('status') === 'rejected' ? 'selected' : '' }}>Tidak
-                                        Aktif</option>
-                                </select>
-                            </div>
-                            <div class="col-md-2">
-                                <button type="submit" class="btn btn-primary btn-block">
-                                    <i class="fas fa-search"></i> Cari
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-                    <div class="table-responsive">
-                        <table class="table table-bordered table-hovered">
-                            <thead>
-                                <tr>
-                                    <th>No</th>
-                                    <th>Nama</th>
-                                    <th>Email</th>
-                                    <th>Status</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
-
-                            @if ($users->count() < 1)
-                                <tbody>
-                                    <tr>
-                                        <td colspan="5" class="text-center">Tidak ada akun</td>
-                                    </tr>
-                                </tbody>
-                            @else
-                                <tbody>
-                                    @foreach ($users as $user)
-                                        <tr>
-                                            <td class="text-center">{{ $loop->iteration }}</td>
-                                            <td>{{ $user->name }}</td>
-                                            <td>{{ $user->email }}</td>
-
-                                            <td>
-                                                @if ($user->status == 'approved')
-                                                    <span class="badge-outline-success">Aktif</span>
-                                                @else
-                                                    <span class="badge-outline-danger">Tidak Aktif</span>
-                                                @endif
-                                            </td>
-
-                                            {{-- Aksi --}}
-                                            <td class="text-center">
-
-                                                @if ($user->status == 'approved')
-                                                    <form action="/user/{{ $user->id }}/reject" method="POST"
-                                                        style="display:inline;">
-                                                        @csrf
-                                                        <button type="submit"
-                                                            class="btn btn-outline-danger btn-sm reject-confirm">
-                                                            Non-Aktifkan
-                                                        </button>
-                                                    </form>
-                                                @else
-                                                    <form action="/user/{{ $user->id }}/approve-simple" method="POST"
-                                                        style="display:inline;">
-                                                        @csrf
-                                                        <button type="submit"
-                                                            class="btn btn-outline-success btn-sm approve-confirm">
-                                                            Aktifkan
-                                                        </button>
-                                                    </form>
-                                                @endif
-
-                                            </td>
-
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            @endif
-
-                        </table>
-                    </div>
-                </div>
+    <form action="/account-list" method="GET" class="mb-6">
+        <div class="grid grid-cols-1 gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:grid-cols-12">
+            <div class="relative sm:col-span-5">
+                <i class="fas fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-gray-400"></i>
+                <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama atau email"
+                    class="w-full rounded-xl border border-gray-200 bg-gray-50/50 py-2.5 pl-10 pr-4 text-sm text-gray-700 placeholder-gray-400 transition-all focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
+            </div>
+            <div class="sm:col-span-4">
+                <select name="status"
+                    class="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-3.5 py-2.5 text-sm text-gray-700 transition-all focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
+                    <option value="">Semua Status</option>
+                    <option value="approved" {{ request('status') === 'approved' ? 'selected' : '' }}>Aktif</option>
+                    <option value="submitted" {{ request('status') === 'submitted' ? 'selected' : '' }}>Menunggu</option>
+                    <option value="rejected" {{ request('status') === 'rejected' ? 'selected' : '' }}>Tidak Aktif</option>
+                </select>
+            </div>
+            <div class="flex gap-2 sm:col-span-3">
+                <button type="submit" class="ak-btn ak-btn-primary flex-1">
+                    <i class="fas fa-search"></i> Cari
+                </button>
+                <a href="/account-list" class="ak-btn ak-btn-secondary">Reset</a>
             </div>
         </div>
+    </form>
+
+    <div class="ak-card overflow-hidden">
+        <div class="ak-card-head">
+            <h2 class="ak-card-title">Akun Terdaftar</h2>
+            <span class="ak-badge ak-badge-neutral">{{ $users->count() }} akun</span>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="ak-table">
+                <thead class="ak-table-head">
+                    <tr>
+                        <th class="ak-th w-14 text-center">No</th>
+                        <th class="ak-th">Nama</th>
+                        <th class="ak-th">Email</th>
+                        <th class="ak-th">Status</th>
+                        <th class="ak-th text-right">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($users as $user)
+                        <tr class="ak-row">
+                            <td class="ak-td text-center text-gray-500">{{ $loop->iteration }}</td>
+                            <td class="ak-td font-semibold text-gray-900">{{ $user->name }}</td>
+                            <td class="ak-td text-gray-500">{{ $user->email }}</td>
+                            <td class="ak-td">
+                                @if ($user->status === 'approved')
+                                    <span class="ak-badge ak-badge-success">Aktif</span>
+                                @elseif ($user->status === 'submitted')
+                                    <span class="ak-badge ak-badge-warning">Menunggu</span>
+                                @else
+                                    <span class="ak-badge ak-badge-danger">Tidak Aktif</span>
+                                @endif
+                            </td>
+                            <td class="ak-td text-right">
+                                @if ($user->status === 'approved')
+                                    <form action="/user/{{ $user->id }}/reject" method="POST"
+                                        data-confirm="Akun ini akan dinonaktifkan dan tidak bisa login.">
+                                        @csrf
+                                        <button type="submit" class="ak-btn ak-btn-sm bg-red-50 text-red-600 hover:bg-red-100">
+                                            <i class="fas fa-user-slash"></i> Non-Aktifkan
+                                        </button>
+                                    </form>
+                                @else
+                                    <form action="/user/{{ $user->id }}/approve-simple" method="POST"
+                                        data-confirm="Akun ini akan diaktifkan.">
+                                        @csrf
+                                        <button type="submit"
+                                            class="ak-btn ak-btn-sm bg-emerald-50 text-emerald-700 hover:bg-emerald-100">
+                                            <i class="fas fa-user-check"></i> Aktifkan
+                                        </button>
+                                    </form>
+                                @endif
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="ak-empty">
+                                <div
+                                    class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gray-50 ring-1 ring-inset ring-gray-100">
+                                    <i class="fas fa-users text-lg text-gray-300"></i>
+                                </div>
+                                <p class="mt-4 font-semibold text-gray-600">Tidak ada akun</p>
+                                <p class="mt-1 text-xs text-gray-400">Akun warga akan tampil di sini setelah registrasi.</p>
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
-
-    {{-- SweetAlert2 --}}
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-    <script>
-        // SweetAlert approve
-        document.querySelectorAll('.approve-confirm').forEach(btn => {
-            btn.addEventListener('click', function(e) {
-                e.preventDefault();
-                let form = this.closest('form');
-
-                Swal.fire({
-                    title: 'Setujui Akun?',
-                    text: "Akun ini akan diaktifkan.",
-                    icon: 'question',
-                    showCancelButton: true,
-                    confirmButtonText: 'Ya, Setujui!',
-                    cancelButtonText: 'Batal'
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        form.submit();
-                    }
-                });
-            });
-        });
-
-        // SweetAlert reject
-        document.querySelectorAll('.reject-confirm').forEach(btn => {
-            btn.addEventListener('click', function(e) {
-                e.preventDefault();
-                let form = this.closest('form');
-
-                Swal.fire({
-                    title: 'Non-Aktifkan Akun?',
-                    text: "Akun ini akan dinonaktifkan.",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonText: 'Ya, Non-Aktifkan!',
-                    cancelButtonText: 'Batal'
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        form.submit();
-                    }
-                });
-            });
-        });
-    </script>
-
-    <style>
-        /* Card */
-        .card {
-            border-radius: 10px;
-            border: none;
-        }
-
-        .card-body {
-            padding: 25px;
-        }
-
-        /* Header tabel */
-        .table thead th {
-            background: #0f172a;
-            color: white !important;
-            text-align: center;
-            font-weight: 600;
-            padding: 14px;
-            border-bottom: none;
-            font-size: 14px;
-        }
-
-        /* Rows tabel */
-        .table tbody td {
-            vertical-align: middle;
-            padding: 12px;
-            font-size: 14px;
-            color: #4a4a4a;
-        }
-
-        .table tbody tr:hover {
-            background-color: rgba(16, 185, 129, 0.06);
-            transition: 0.2s ease-in-out;
-        }
-
-        /* Border tabel */
-        .table-bordered {
-            border: 1px solid #d6d9e5;
-            border-radius: 6px;
-            overflow: hidden;
-        }
-
-        .table-bordered td,
-        .table-bordered th {
-            border: 1px solid #e0e3ec;
-        }
-
-        /* Badge outline modern */
-        .badge-outline-success {
-            border: 1px solid #059669;
-            color: #047857;
-            background: #ecfdf5;
-            padding: 6px 12px;
-            border-radius: 50px;
-            font-weight: 500;
-            font-size: 12px;
-        }
-
-        .badge-outline-danger {
-            border: 1px solid #dc3545;
-            color: #dc3545;
-            background: #fbe8ea;
-            padding: 6px 12px;
-            border-radius: 50px;
-            font-weight: 500;
-            font-size: 12px;
-        }
-
-        /* Tombol aksi */
-        .btn-sm {
-            padding: 6px 14px !important;
-            font-size: 13px !important;
-            border-radius: 6px !important;
-            font-weight: 500 !important;
-        }
-
-        .btn-outline-success,
-        .btn-outline-danger {
-            border-width: 1.5px !important;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .table-responsive {
-                overflow-x: auto;
-                -webkit-overflow-scrolling: touch;
-            }
-
-            .table td,
-            .table th {
-                white-space: nowrap;
-            }
-        }
-    </style>
-
 @endsection

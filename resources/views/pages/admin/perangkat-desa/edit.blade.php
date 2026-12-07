@@ -1,34 +1,34 @@
 @extends('layouts.app')
 
+@section('title', 'Edit Perangkat Desa')
+
 @section('content')
-    <!-- Page Heading -->
-    <div class="d-sm-flex align-items-center justify-content-between mb-4">
-        <h1 class="h3 mb-0 text-gray-800">Edit Perangkat Desa</h1>
-        <a href="/admin/perangkat-desa" class="d-none d-sm-inline-block btn btn-sm btn-secondary shadow-sm">
-            <i class="fas fa-arrow-left fa-sm text-white-50"></i> Kembali
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold tracking-tight text-gray-900">Edit Perangkat Desa</h1>
+            <p class="mt-1 text-sm text-gray-500">Perbarui data perangkat desa yang tampil di halaman publik.</p>
+        </div>
+        <a href="/admin/perangkat-desa" class="ak-btn ak-btn-secondary">
+            <i class="fas fa-arrow-left"></i> Kembali
         </a>
     </div>
 
-    @if ($errors->any())
-        <div class="alert alert-danger">
-            <ul class="mb-0">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
+    <div class="ak-card max-w-3xl">
+        <div class="ak-card-head">
+            <h2 class="ak-card-title">Form Edit Perangkat</h2>
         </div>
-    @endif
-
-    <div class="card shadow mb-4">
-        <div class="card-header py-3">
-            <h6 class="m-0 font-weight-bold text-primary">Form Edit Perangkat</h6>
-        </div>
-        <div class="card-body">
+        <div class="ak-card-body">
             <form action="/admin/perangkat-desa/{{ $official->id }}" method="POST">
                 @csrf
                 @method('PUT')
                 @include('pages.admin.perangkat-desa._form', ['official' => $official])
-                <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+
+                <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-gray-100 pt-5">
+                    <button type="submit" class="ak-btn ak-btn-primary">
+                        <i class="fas fa-save"></i> Simpan Perubahan
+                    </button>
+                    <a href="/admin/perangkat-desa" class="ak-btn ak-btn-secondary">Batal</a>
+                </div>
             </form>
         </div>
     </div>

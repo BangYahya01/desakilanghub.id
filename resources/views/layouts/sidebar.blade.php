@@ -1,236 +1,141 @@
 @php
     $menus = [
         1 => [
-            (object) [
-                'title' => 'Dashboard',
-                'path' => 'dashboard',
-                'icon' => 'fas fa-fw fa-tachometer-alt',
-            ],
-            (object) [
-                'title' => 'Statistik Penduduk',
-                'path' => 'resident/statistik',
-                'icon' => 'fas fa-fw fa-chart-bar',
-            ],
-            (object) [
-                'title' => 'Aduan Warga',
-                'path' => 'admin/complaint',
-                'icon' => 'fas fa-fw fa-scroll',
-            ],
-            (object) [
-                'title' => 'Daftar Akun',
-                'path' => 'account-list',
-                'icon' => 'fas fa-fw fa-user',
-            ],
-            (object) [
-                'title' => 'Permintaan Akun',
-                'path' => 'account-request',
-                'icon' => 'fas fa-fw fa-user',
-            ],
-            (object) [
-                'title' => 'Berita Terkini',
-                'path' => 'admin/news',
-                'icon' => 'fas fa-fw fa-newspaper',
-            ],
-            (object) [
-                'title' => 'Galeri Desa',
-                'path' => 'admin/gallery',
-                'icon' => 'fas fa-fw fa-images',
-            ],
-            (object) [
-                'title' => 'Profil Desa',
-                'path' => 'admin/profil-desa',
-                'icon' => 'fas fa-fw fa-home',
-            ],
-            (object) [
-                'title' => 'Perangkat Desa',
-                'path' => 'admin/perangkat-desa',
-                'icon' => 'fas fa-fw fa-users',
-            ],
-            (object) [
-                'title' => 'Transparansi Desa',
-                'path' => 'admin/transparansi',
-                'icon' => 'fas fa-fw fa-folder-open',
-            ],
+            ['title' => 'Dashboard', 'path' => 'dashboard', 'icon' => 'fas fa-gauge-high', 'group' => 'Menu Utama'],
+            ['title' => 'Statistik Penduduk', 'path' => 'resident/statistik', 'icon' => 'fas fa-chart-column', 'group' => null],
+            ['title' => 'Data Penduduk', 'path' => 'resident', 'icon' => 'fas fa-users', 'group' => null],
+            ['title' => 'Aduan Warga', 'path' => 'admin/complaint', 'icon' => 'fas fa-scroll', 'group' => 'Layanan Warga'],
+            ['title' => 'Daftar Akun', 'path' => 'account-list', 'icon' => 'fas fa-user-check', 'group' => 'Pengaturan'],
+            ['title' => 'Permintaan Akun', 'path' => 'account-request', 'icon' => 'fas fa-user-clock', 'group' => null],
+            ['title' => 'Berita Terkini', 'path' => 'admin/news', 'icon' => 'fas fa-newspaper', 'group' => 'Informasi Publik'],
+            ['title' => 'Galeri Desa', 'path' => 'admin/gallery', 'icon' => 'fas fa-images', 'group' => null],
+            ['title' => 'Profil Desa', 'path' => 'admin/profil-desa', 'icon' => 'fas fa-house', 'group' => 'Profil & Pemerintahan'],
+            ['title' => 'Perangkat Desa', 'path' => 'admin/perangkat-desa', 'icon' => 'fas fa-user-tie', 'group' => null],
+            ['title' => 'Transparansi Desa', 'path' => 'admin/transparansi', 'icon' => 'fas fa-folder-open', 'group' => 'Informasi Publik'],
         ],
         2 => [
-            (object) [
-                'title' => 'Dashboard',
-                'path' => 'dashboard',
-                'icon' => 'fas fa-fw fa-tachometer-alt',
-            ],
-            (object) [
-                'title' => 'Pengaduan',
-                'path' => 'complaint',
-                'icon' => 'fas fa-fw fa-scroll',
-            ],
+            ['title' => 'Dashboard', 'path' => 'dashboard', 'icon' => 'fas fa-gauge-high', 'group' => 'Menu Utama'],
+            ['title' => 'Aduan Saya', 'path' => 'complaint', 'icon' => 'fas fa-scroll', 'group' => 'Layanan Warga'],
         ],
     ];
+
+    $active = function (string $path): bool {
+        if ($path === 'dashboard') {
+            return request()->is('dashboard');
+        }
+
+        if ($path === 'resident') {
+            return request()->is('resident', 'resident/create', 'resident/*/edit');
+        }
+
+        return request()->is($path, $path . '/*');
+    };
+
+    $authUser = auth()->user();
+    $roleLabel = $authUser && $authUser->role_id === 1 ? 'Administrator' : 'Warga';
 @endphp
 
-<ul class="navbar-nav sidebar sidebar-dark accordion" id="accordionSidebar">
+<div id="admin-backdrop" class="fixed inset-0 z-30 hidden bg-slate-900/50 backdrop-blur-sm lg:hidden"></div>
 
-    <!-- Sidebar - Brand -->
-    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="\dashboard">
-        <div class="sidebar-brand-icon">
-            <i class="fas fa-university"></i>
-        </div>
-        <div class="sidebar-brand-text mx-3">DESA KILANG <sup></sup></div>
-    </a>
+<aside id="admin-sidebar"
+    class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col border-r border-gray-200 bg-white transition-transform duration-200 ease-out lg:translate-x-0"
+    aria-label="Navigasi admin">
+    <div class="flex h-16 shrink-0 items-center gap-3 border-b border-gray-200 px-5">
+        <a href="/dashboard" class="flex min-w-0 items-center gap-3">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white">
+                <i class="fas fa-landmark text-sm"></i>
+            </span>
+            <span class="min-w-0 leading-tight">
+                <span class="block truncate text-sm font-extrabold tracking-wide text-gray-900">DESA KILANG</span>
+                <span class="block truncate text-[10px] font-semibold uppercase tracking-[0.12em] text-gray-400">
+                    Ruang Kerja
+                </span>
+            </span>
+        </a>
 
-    <!-- Divider -->
-    <hr class="sidebar-divider my-0">
+        <button type="button" id="admin-sidebar-close"
+            class="ml-auto inline-flex h-8 w-8 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 lg:hidden"
+            aria-label="Tutup menu">
+            <i class="fas fa-times text-sm"></i>
+        </button>
+    </div>
 
-    <!-- Nav Item - Dashboard -->
-    {{-- <li class="nav-item {{ request()-> is ('dashboard') ? 'active' : ''}}">
-    <a class="nav-link" href="/dashboard">
-        <i class="fas fa-fw fa-tachometer-alt"></i>
-        <span>Dashboard</span></a>
-    </li> --}}
+    <nav class="flex-1 overflow-y-auto px-3 py-4">
+        @auth
+            @foreach ($menus[$authUser->role_id] ?? [] as $menu)
+                @if ($menu['group'])
+                    <p class="mb-1 mt-4 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-gray-400 first:mt-0">
+                        {{ $menu['group'] }}
+                    </p>
+                @endif
 
-    <!-- Divider -->
-    {{-- <hr class="sidebar-divider"> --}}
+                @php $isActive = $active($menu['path']); @endphp
 
-    <!-- Heading -->
-    {{-- <div class="sidebar-heading">
-                Manajemen Data
-            </div> --}}
+                <a href="/{{ $menu['path'] }}"
+                    class="mb-0.5 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {{ $isActive ? 'bg-emerald-50 text-emerald-700' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}"
+                    @if ($isActive) aria-current="page" @endif>
+                    <i class="{{ $menu['icon'] }} w-4 text-center text-[13px] {{ $isActive ? 'text-emerald-600' : 'text-gray-400' }}"></i>
+                    <span class="truncate">{{ $menu['title'] }}</span>
+                    @if ($isActive)
+                        <span class="ml-auto h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                    @endif
+                </a>
 
-    <!-- Nav Item - Tables -->
-    @auth
-        @foreach ($menus[auth()->user()->role_id] as $menu)
-            @php
-                $groupHeadings = [
-                    'dashboard' => 'Menu Utama',
-                    'admin/complaint' => 'Layanan Warga',
-                    'complaint' => 'Layanan Warga',
-                    'account-list' => 'Pengaturan',
-                    'admin/profil-desa' => 'Profil & Pemerintahan',
-                    'admin/transparansi' => 'Informasi Publik',
-                ];
-                $heading = $groupHeadings[$menu->path] ?? null;
-            @endphp
-            @if ($heading)
-                <div class="sidebar-heading">{{ $heading }}</div>
-            @endif
-            <li class="nav-item {{ request()->is($menu->path . '*') ? 'active' : '' }}">
-                <a class="nav-link" href="/{{ $menu->path }}">
-                    <i class="{{ $menu->icon }}"></i>
-                    <span>{{ $menu->title }}</span></a>
-            </li>
+                @if ($authUser->role_id === 1 && $menu['path'] === 'admin/complaint')
+                    @php
+                        $pelayananActive = request()->is('layanan-desa*');
+                        $keuanganActive = request()->is('finance*');
+                    @endphp
 
-            @if (auth()->user()->role_id == 1 && $menu->path === 'admin/complaint')
-                @php
-                    $currentPath = request()->path();
-                    $pelayananActive = str_starts_with($currentPath, 'layanan-desa');
-                    $keuanganActive = str_starts_with($currentPath, 'finance');
-                @endphp
-                <li class="nav-item {{ $pelayananActive ? 'active' : '' }}">
-                    <button type="button" data-dropdown-toggle="pelayanan-menu"
-                        class="sidebar-toggle nav-link w-full {{ $pelayananActive ? '' : 'collapsed' }}"
-                        aria-controls="pelayanan-menu" aria-expanded="{{ $pelayananActive ? 'true' : 'false' }}">
-                        <i class="fas fa-fw fa-tools"></i>
-                        <span>Pelayanan</span>
-                        <i
-                            class="sidebar-arrow fas fa-chevron-down ml-auto text-[10px] transition-transform duration-200 {{ $pelayananActive ? 'rotate-180' : '' }}"></i>
+                    <a href="/layanan-desa"
+                        class="mb-0.5 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {{ $pelayananActive ? 'bg-emerald-50 text-emerald-700' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
+                        <i class="fas fa-screwdriver-wrench w-4 text-center text-[13px] {{ $pelayananActive ? 'text-emerald-600' : 'text-gray-400' }}"></i>
+                        <span class="truncate">Layanan Desa</span>
+                    </a>
+
+                    <button type="button" data-dropdown-toggle="keuangan-menu" aria-expanded="false"
+                        aria-controls="keuangan-menu"
+                        class="mb-0.5 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {{ $keuanganActive ? 'bg-emerald-50 text-emerald-700' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
+                        <i class="fas fa-coins w-4 text-center text-[13px] {{ $keuanganActive ? 'text-emerald-600' : 'text-gray-400' }}"></i>
+                        <span class="truncate">Keuangan</span>
+                        <i class="fas fa-chevron-down ml-auto text-[10px] transition-transform {{ $keuanganActive ? 'rotate-180' : '' }}"></i>
                     </button>
-                    <div id="pelayanan-menu" class="{{ $pelayananActive ? '' : 'hidden' }} mt-1 space-y-1 pl-6">
-                        <a href="/layanan-desa?jenis=kependudukan"
-                            class="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium text-gray-600 transition-colors duration-150 hover:bg-gray-50 hover:text-gray-900 {{ request('jenis') === 'kependudukan' ? 'bg-emerald-50 font-semibold text-emerald-700' : '' }}">
-                            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gray-300"></span>
-                            Layanan Kependudukan
-                        </a>
-                        {{-- <a href="/layanan-desa?jenis=pertanahan" class="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium text-gray-600 transition-colors duration-150 hover:bg-gray-50 hover:text-gray-900 {{ request('jenis') === 'pertanahan' ? 'bg-emerald-50 font-semibold text-emerald-700' : '' }}"><span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gray-300"></span>Layanan Pertanahan</a> --}}
-                        <a href="/layanan-desa?jenis=surat-desa"
-                            class="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium text-gray-600 transition-colors duration-150 hover:bg-gray-50 hover:text-gray-900 {{ request('jenis') === 'surat-desa' ? 'bg-emerald-50 font-semibold text-emerald-700' : '' }}">
-                            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gray-300"></span>
-                            Layanan Surat Desa
-                        </a>
-                    </div>
-                </li>
-
-                <li class="nav-item {{ $keuanganActive ? 'active' : '' }}">
-                    <button type="button" data-dropdown-toggle="keuangan-menu"
-                        class="sidebar-toggle nav-link w-full {{ $keuanganActive ? '' : 'collapsed' }}"
-                        aria-controls="keuangan-menu" aria-expanded="{{ $keuanganActive ? 'true' : 'false' }}">
-                        <i class="fas fa-fw fa-coins"></i>
-                        <span>Keuangan</span>
-                        <i
-                            class="sidebar-arrow fas fa-chevron-down ml-auto text-[10px] transition-transform duration-200 {{ $keuanganActive ? 'rotate-180' : '' }}"></i>
-                    </button>
-                    <div id="keuangan-menu" class="{{ $keuanganActive ? '' : 'hidden' }} mt-1 space-y-1 pl-6">
+                    <div id="keuangan-menu" class="{{ $keuanganActive ? '' : 'hidden' }} mb-1 ml-7 space-y-0.5 border-l border-gray-100 pl-3">
                         <a href="/finance/income"
-                            class="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium text-gray-600 transition-colors duration-150 hover:bg-gray-50 hover:text-gray-900 {{ request()->is('finance/income*') ? 'bg-emerald-50 font-semibold text-emerald-700' : '' }}">
-                            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gray-300"></span>
+                            class="block rounded-lg px-3 py-2 text-[13px] font-medium transition-colors {{ request()->is('finance/income*') ? 'bg-emerald-50 text-emerald-700' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900' }}">
                             Pemasukan Desa
                         </a>
                         <a href="/finance/expense"
-                            class="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium text-gray-600 transition-colors duration-150 hover:bg-gray-50 hover:text-gray-900 {{ request()->is('finance/expense*') ? 'bg-emerald-50 font-semibold text-emerald-700' : '' }}">
-                            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gray-300"></span>
+                            class="block rounded-lg px-3 py-2 text-[13px] font-medium transition-colors {{ request()->is('finance/expense*') ? 'bg-emerald-50 text-emerald-700' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900' }}">
                             Pengeluaran Desa
                         </a>
                     </div>
-                </li>
-            @endif
-        @endforeach
-    @endauth
+                @endif
+            @endforeach
+        @endauth
+    </nav>
 
-    <!-- End of Nav Items -->
-
-    <!-- Sidebar Profile (bottom) -->
     @auth
-        <li class="nav-item dk-sidebar-profile">
-            <div class="dk-avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</div>
-            <div class="min-w-0 flex-1">
-                <p class="dk-name" title="{{ auth()->user()->name }}">{{ auth()->user()->name }}</p>
-                <p class="dk-role">Administrator</p>
+        <div class="shrink-0 border-t border-gray-100 p-3">
+            <div class="flex items-center gap-3 rounded-xl bg-gray-50 p-2.5">
+                <span
+                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-sm font-bold uppercase text-emerald-700 ring-1 ring-gray-200">
+                    {{ strtoupper(substr($authUser->name, 0, 1)) }}
+                </span>
+                <div class="min-w-0 flex-1">
+                    <p class="truncate text-[13px] font-semibold text-gray-900" title="{{ $authUser->name }}">
+                        {{ $authUser->name }}
+                    </p>
+                    <p class="truncate text-[11px] text-gray-500">{{ $roleLabel }}</p>
+                </div>
+                <form action="/logout" method="POST">
+                    @csrf
+                    <button type="submit" title="Keluar"
+                        class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-white hover:text-red-600">
+                        <i class="fas fa-right-from-bracket text-sm"></i>
+                    </button>
+                </form>
             </div>
-            <a href="#" data-toggle="modal" data-target="#logoutModal" title="Logout">
-                <i class="fas fa-sign-out-alt"></i>
-            </a>
-        </li>
+        </div>
     @endauth
-
-    <!-- Divider -->
-    <hr class="sidebar-divider d-none d-md-block">
-
-    <!-- Sidebar Toggler (Sidebar) -->
-    <div class="text-center d-none d-md-inline">
-        <button class="rounded-circle border-0" id="sidebarToggle"></button>
-    </div>
-
-</ul>
-
-<!-- Dropdown sub-menu sidebar (Pelayanan & Keuangan) — Vanilla JS -->
-<script>
-    (function () {
-        var toggles = document.querySelectorAll('[data-dropdown-toggle]');
-
-        toggles.forEach(function (toggle) {
-            toggle.addEventListener('click', function (event) {
-                event.preventDefault();
-
-                var menu = document.getElementById(toggle.getAttribute('data-dropdown-toggle'));
-                if (!menu) return;
-
-                var isOpen = !menu.classList.contains('hidden');
-
-                // Tutup sub-menu lain (perilaku accordion)
-                toggles.forEach(function (other) {
-                    if (other === toggle) return;
-                    var otherMenu = document.getElementById(other.getAttribute('data-dropdown-toggle'));
-                    if (!otherMenu) return;
-                    otherMenu.classList.add('hidden');
-                    other.setAttribute('aria-expanded', 'false');
-                    var otherArrow = other.querySelector('.sidebar-arrow');
-                    if (otherArrow) otherArrow.classList.remove('rotate-180');
-                });
-
-                // Toggle sub-menu aktif
-                menu.classList.toggle('hidden', isOpen);
-                toggle.setAttribute('aria-expanded', String(!isOpen));
-                var arrow = toggle.querySelector('.sidebar-arrow');
-                if (arrow) arrow.classList.toggle('rotate-180', !isOpen);
-            });
-        });
-    })();
-</script>
+</aside>

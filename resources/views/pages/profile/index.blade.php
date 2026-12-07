@@ -1,51 +1,43 @@
 @extends('layouts.app')
 
+@section('title', 'Profil Saya')
+
 @section('content')
-    <!-- Page Title -->
-    <div class="d-sm-flex align-items-center justify-content-between mb-4">
-        <h1 class="h3 mb-0 text-gray-800">Detail Profil</h1>
+    <div class="mb-6">
+        <h1 class="text-2xl font-bold tracking-tight text-gray-900">Detail Profil</h1>
+        <p class="mt-1 text-sm text-gray-500">Perbarui nama tampilan akun Anda.</p>
     </div>
 
-    <form action="/profile" method="post">
-        @csrf
-        @method('PUT')
+    <div class="ak-card max-w-xl">
+        <div class="ak-card-body">
+            <form action="/profile" method="POST" class="space-y-5">
+                @csrf
+                @method('PUT')
 
-        <div class="p-4 bg-white shadow-sm rounded">
+                <div>
+                    <label for="name" class="ak-label">Nama Lengkap</label>
+                    <input type="text" id="name" name="name"
+                        value="{{ old('name', auth()->user()->name) }}"
+                        class="ak-input @error('name') ak-input-error @enderror" required>
+                    @error('name')
+                        <p class="ak-error">{{ $message }}</p>
+                    @enderror
+                </div>
 
-            <div class="mb-4">
-                <label for="name" class="fw-bold mb-2">Nama Lengkap</label>
-                <input type="text" name="name" id="name"
-                    class="form-control form-control-lg @error('name') is-invalid @enderror"
-                    value="{{ old('name', auth()->user()->name) }}">
-                @error('name')
-                    <span class="invalid-feedback">{{ $message }}</span>
-                @enderror
-            </div>
+                <div>
+                    <label for="email" class="ak-label">Email</label>
+                    <input type="email" id="email" value="{{ auth()->user()->email }}"
+                        class="ak-input cursor-not-allowed bg-gray-50 text-gray-500" readonly>
+                    <p class="ak-help">Email tidak dapat diubah sendiri. Hubungi administrator bila perlu.</p>
+                </div>
 
-            <div class="mb-4">
-                <label for="email" class="fw-bold mb-2">Email</label>
-                <input type="email" name="email" id="email" class="form-control form-control-lg"
-                    value="{{ auth()->user()->email }}" readonly>
-            </div>
-
-            <div class="d-flex justify-content-end" style="gap: 10px;">
-                <a href="/dashboard" class="btn btn-secondary px-4 py-2">Kembali</a>
-                <button type="submit" class="btn btn-primary px-4 py-2">Simpan Perubahan</button>
-            </div>
+                <div class="flex flex-wrap items-center justify-end gap-3 border-t border-gray-100 pt-5">
+                    <a href="/dashboard" class="ak-btn ak-btn-secondary">Kembali</a>
+                    <button type="submit" class="ak-btn ak-btn-primary">
+                        <i class="fas fa-save"></i> Simpan Perubahan
+                    </button>
+                </div>
+            </form>
         </div>
-    </form>
-@endsection
-
-@section('scripts')
-    @if (session('success'))
-        <script>
-            Swal.fire({
-                icon: 'success',
-                title: 'Berhasil!',
-                text: '{{ session('success') }}',
-                timer: 2000,
-                showConfirmButton: false
-            });
-        </script>
-    @endif
+    </div>
 @endsection

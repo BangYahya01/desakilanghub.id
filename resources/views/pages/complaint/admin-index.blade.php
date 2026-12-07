@@ -1,273 +1,172 @@
 @extends('layouts.app')
 
+@section('title', 'Aduan Warga')
+
 @section('content')
-    <!-- Page Heading -->
-    <div class="d-sm-flex align-items-center justify-content-between mb-4">
-        <h1 class="h3 mb-0 text-gray-800">Aduan Warga</h1>
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold tracking-tight text-gray-900">Aduan Warga</h1>
+            <p class="mt-1 text-sm text-gray-500">Pantau, tanggapi, dan perbarui status aduan yang masuk.</p>
+        </div>
+        <span class="ak-badge ak-badge-neutral w-fit">{{ $complaints->total() }} aduan</span>
     </div>
 
-    {{-- Flash Messages --}}
-    @if (session('success'))
-        <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
-            {{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    <div class="ak-card overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="ak-table min-w-[1200px]">
+                <thead class="ak-table-head">
+                    <tr>
+                        <th class="ak-th w-14 text-center">No</th>
+                        <th class="ak-th">Nama Warga</th>
+                        <th class="ak-th">Judul</th>
+                        <th class="ak-th">Isi Aduan</th>
+                        <th class="ak-th">Status</th>
+                        <th class="ak-th">Foto Bukti</th>
+                        <th class="ak-th">Tanggal Laporan</th>
+                        <th class="ak-th text-right">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($complaints as $item)
+                        @php
+                            $tone = match ($item->status) {
+                                'new' => 'ak-badge-warning',
+                                'processing' => 'ak-badge-neutral',
+                                default => 'ak-badge-success',
+                            };
+                            $photoUrl = $item->photo_prof ? asset('storage/' . $item->photo_prof) : null;
+                        @endphp
+                        <tr class="ak-row">
+                            <td class="ak-td text-center text-gray-500">
+                                {{ $loop->iteration + ($complaints->currentPage() - 1) * $complaints->perPage() }}
+                            </td>
+                            <td class="ak-td font-semibold text-gray-900">{{ $item->resident->name ?? 'Tidak Diketahui' }}</td>
+                            <td class="ak-td">{{ $item->title }}</td>
+                            <td class="ak-td max-w-xs">
+                                <span class="line-clamp-2 text-gray-500">{{ Str::limit($item->content, 100) }}</span>
+                            </td>
+                            <td class="ak-td">
+                                <span class="ak-badge {{ $tone }}">{{ $item->status_label }}</span>
+                            </td>
+                            <td class="ak-td">
+                                @if ($photoUrl)
+                                    <button type="button" data-modal-open="imageModal" data-image-src="{{ $photoUrl }}"
+                                        class="block overflow-hidden rounded-lg border border-gray-100">
+                                        <img src="{{ $photoUrl }}" alt="Foto bukti"
+                                            class="h-14 w-20 object-cover transition-transform hover:scale-105">
+                                    </button>
+                                @else
+                                    <span class="text-xs text-gray-400">Tidak ada</span>
+                                @endif
+                            </td>
+                            <td class="ak-td whitespace-nowrap text-gray-500">{{ $item->report_date_label }}</td>
+                            <td class="ak-td">
+                                <div class="flex flex-col items-stretch gap-2">
+                                    <a href="/admin/complaint/{{ $item->id }}" class="ak-btn ak-btn-secondary ak-btn-sm">
+                                        <i class="fas fa-comments"></i> Detail &amp; Pesan
+                                    </a>
+
+                                    <form action="/admin/complaint/{{ $item->id }}/status" method="POST">
+                                        @csrf
+                                        <select name="status" onchange="this.form.submit()"
+                                            class="ak-input !px-2.5 !py-1.5 text-xs">
+                                            <option value="new" {{ $item->status == 'new' ? 'selected' : '' }}>Baru</option>
+                                            <option value="processing" {{ $item->status == 'processing' ? 'selected' : '' }}>Sedang Diproses</option>
+                                            <option value="completed" {{ $item->status == 'completed' ? 'selected' : '' }}>Selesai</option>
+                                        </select>
+                                    </form>
+
+                                    @if ($item->status == 'completed')
+                                        <form action="/admin/complaint/{{ $item->id }}" method="POST"
+                                            data-confirm="Aduan yang sudah diselesaikan akan dihapus permanen.">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit"
+                                                class="ak-btn ak-btn-sm w-full bg-red-50 text-red-600 hover:bg-red-100">
+                                                <i class="fas fa-trash"></i> Hapus
+                                            </button>
+                                        </form>
+                                    @endif
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="8" class="ak-empty">
+                                <div
+                                    class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gray-50 ring-1 ring-inset ring-gray-100">
+                                    <i class="fas fa-scroll text-lg text-gray-300"></i>
+                                </div>
+                                <p class="mt-4 font-semibold text-gray-600">Belum ada aduan masuk</p>
+                                <p class="mt-1 text-xs text-gray-400">Aduan dari warga akan tampil di sini.</p>
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
-    @endif
 
-    @if (session('error'))
-        <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
-            {{ session('error') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
+        @if ($complaints->hasPages())
+            <div class="border-t border-gray-100 px-5 py-4 sm:px-6">
+                {{ $complaints->links() }}
+            </div>
+        @endif
+    </div>
 
-    {{-- Table --}}
-    <div class="row">
-        <div class="col">
-            <div class="card shadow">
-                <div class="card-body">
-                    <div class="table-responsive">
-                        <table class="table table-bordered table-hovered">
-                            <thead>
-                                <tr>
-                                    <th>No</th>
-                                    <th>Nama Warga</th>
-                                    <th>Judul</th>
-                                    <th>Isi Aduan</th>
-                                    <th>Status</th>
-                                    <th>Foto Bukti</th>
-                                    <th>Tanggal Laporan</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
+    <div id="imageModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog"
+        aria-modal="true" aria-labelledby="imageModalLabel">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" data-modal-close></div>
 
-                            @if ($complaints->count() < 1)
-                                <tbody>
-                                    <tr>
-                                        <td colspan="8" class="text-center">Tidak ada data</td>
-                                    </tr>
-                                </tbody>
-                            @else
-                                <tbody>
-                                    @foreach ($complaints as $item)
-                                        <tr>
-                                            <td class="text-center">
-                                                {{ $loop->iteration + ($complaints->currentPage() - 1) * $complaints->perPage() }}
-                                            </td>
-                                            <td>{{ $item->resident->name ?? 'Tidak Diketahui' }}</td>
-                                            <td>{{ $item->title }}</td>
-                                            <td class="text-wrap text-break">{{ Str::limit($item->content, 100) }}</td>
-                                            <td>
-                                                <span
-                                                    class="badge 
-                                                    @if ($item->status == 'new') bg-warning
-                                                    @elseif($item->status == 'processing') bg-info
-                                                    @else bg-success @endif">
-                                                    {{ $item->status_label }}
-                                                </span>
-                                            </td>
-                                            <td>
-                                                @if (isset($item->photo_prof) && $item->photo_prof)
-                                                    @php
-                                                        $photoUrl = asset('storage/' . $item->photo_prof);
-                                                    @endphp
-                                                    <img src="{{ $photoUrl }}" alt="Foto Bukti"
-                                                        style="max-width: 150px; cursor: pointer;"
-                                                        onclick="showImageModal('{{ $photoUrl }}')">
-                                                @else
-                                                    Tidak Ada
-                                                @endif
-                                            </td>
-                                            <td>{{ $item->report_date_label }}</td>
-                                            <td>
-                                                <div class="d-flex align-items-center flex-column" style="gap: 6px;">
-                                                    <!-- Tombol untuk halaman detail & percakapan -->
-                                                    <a href="/admin/complaint/{{ $item->id }}"
-                                                        class="btn btn-info btn-sm w-100">
-                                                        <i class="fas fa-comments"></i> Detail & Pesan
-                                                    </a>
-
-                                                    <!-- Form untuk update status -->
-                                                    <form action="/admin/complaint/{{ $item->id }}/status"
-                                                        method="POST" class="w-100">
-                                                        @csrf
-                                                        <select name="status" class="form-select form-select-sm"
-                                                            onchange="this.form.submit()">
-                                                            <option value="new"
-                                                                {{ $item->status == 'new' ? 'selected' : '' }}>Baru
-                                                            </option>
-                                                            <option value="processing"
-                                                                {{ $item->status == 'processing' ? 'selected' : '' }}>
-                                                                Sedang Diproses</option>
-                                                            <option value="completed"
-                                                                {{ $item->status == 'completed' ? 'selected' : '' }}>
-                                                                Selesai</option>
-                                                        </select>
-                                                    </form>
-
-                                                    <!-- Tombol hapus hanya muncul jika status completed -->
-                                                    @if ($item->status == 'completed')
-                                                        <form action="/admin/complaint/{{ $item->id }}" method="POST"
-                                                            class="form-delete w-100">
-                                                            @csrf
-                                                            @method('DELETE')
-                                                            <button type="submit" class="btn btn-danger btn-sm w-100"
-                                                                title="Hapus Aduan (Sudah Selesai)">
-                                                                <i class="fas fa-trash"></i> Hapus
-                                                            </button>
-                                                        </form>
-                                                    @endif
-                                                </div>
-                                            </td>
-                                        </tr>
-
-                                        <!-- Modal Detail -->
-                                        <div class="modal fade" id="detailModal{{ $item->id }}" tabindex="-1"
-                                            aria-labelledby="detailModalLabel{{ $item->id }}" aria-hidden="true">
-                                            <div class="modal-dialog modal-lg">
-                                                <div class="modal-content">
-                                                    <div class="modal-header">
-                                                        <h5 class="modal-title" id="detailModalLabel{{ $item->id }}">
-                                                            Detail Aduan</h5>
-                                                        <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                                            aria-label="Close"></button>
-                                                    </div>
-                                                    <div class="modal-body">
-                                                        <div class="mb-3">
-                                                            <strong>Nama Warga:</strong>
-                                                            <p>{{ $item->resident->name ?? 'Tidak Diketahui' }}</p>
-                                                        </div>
-                                                        <div class="mb-3">
-                                                            <strong>Judul:</strong>
-                                                            <p>{{ $item->title }}</p>
-                                                        </div>
-                                                        <div class="mb-3">
-                                                            <strong>Isi Aduan:</strong>
-                                                            <p>{{ $item->content }}</p>
-                                                        </div>
-                                                        <div class="mb-3">
-                                                            <strong>Status:</strong>
-                                                            <p>
-                                                                <span
-                                                                    class="badge 
-                                                                    @if ($item->status == 'new') bg-warning
-                                                                    @elseif($item->status == 'processing') bg-info
-                                                                    @else bg-success @endif">
-                                                                    {{ $item->status_label }}
-                                                                </span>
-                                                            </p>
-                                                        </div>
-                                                        @if (isset($item->photo_prof) && $item->photo_prof)
-                                                            <div class="mb-3">
-                                                                <strong>Foto Bukti:</strong>
-                                                                <div class="mt-2">
-                                                                    <img src="{{ asset('storage/' . $item->photo_prof) }}"
-                                                                        alt="Foto Bukti" class="img-fluid">
-                                                                </div>
-                                                            </div>
-                                                        @endif
-                                                        <div class="mb-3">
-                                                            <strong>Tanggal Laporan:</strong>
-                                                            <p>{{ $item->report_date_label }}</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="modal-footer">
-                                                        <button type="button" class="btn btn-secondary"
-                                                            data-bs-dismiss="modal">Tutup</button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    @endforeach
-                                </tbody>
-                            @endif
-                        </table>
-                    </div>
-
-                    <!-- Pagination -->
-                    <div class="mt-3">
-                        {{ $complaints->links() }}
-                    </div>
-                </div>
+        <div class="relative w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl">
+            <div class="flex items-center justify-between border-b border-gray-100 px-5 py-4">
+                <h2 id="imageModalLabel" class="text-base font-bold text-gray-900">Foto Bukti</h2>
+                <button type="button" class="ak-icon-btn" data-modal-close aria-label="Tutup">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="bg-gray-50 p-4 text-center">
+                <img id="modalImage" src="" alt="Foto bukti" class="mx-auto max-h-[70vh] rounded-xl object-contain">
             </div>
         </div>
     </div>
+@endsection
 
-    <!-- Modal untuk melihat gambar besar -->
-    <div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Foto Bukti</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body text-center">
-                    <img id="modalImage" src="" alt="Foto Bukti" class="img-fluid">
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+@push('scripts')
     <script>
-        function showImageModal(imageSrc) {
-            document.getElementById('modalImage').src = imageSrc;
-            var imageModal = new bootstrap.Modal(document.getElementById('imageModal'));
-            imageModal.show();
-        }
+        (function () {
+            var modal = document.getElementById('imageModal');
+            var image = document.getElementById('modalImage');
 
-        // SweetAlert untuk konfirmasi hapus
-        document.querySelectorAll('.form-delete').forEach(form => {
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
-                Swal.fire({
-                    title: 'Hapus Aduan?',
-                    text: "Aduan yang sudah diselesaikan akan dihapus permanen!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonText: 'Ya, Hapus!',
-                    cancelButtonText: 'Batal',
-                    confirmButtonColor: '#d33',
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        form.submit();
-                    }
+            function openModal(src) {
+                if (!modal || !image) return;
+                image.src = src || '';
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.classList.add('overflow-hidden');
+            }
+
+            function closeModal() {
+                if (!modal) return;
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.classList.remove('overflow-hidden');
+            }
+
+            document.querySelectorAll('[data-modal-open="imageModal"]').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    openModal(button.getAttribute('data-image-src'));
                 });
             });
-        });
+
+            if (modal) {
+                modal.querySelectorAll('[data-modal-close]').forEach(function (button) {
+                    button.addEventListener('click', closeModal);
+                });
+            }
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') closeModal();
+            });
+        })();
     </script>
-
-    <style>
-        .table-responsive {
-            width: 100%;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        table {
-            min-width: 1200px;
-        }
-
-        table th,
-        table td {
-            white-space: nowrap;
-        }
-
-        table thead th {
-            background: #0f172a;
-            color: #fff;
-            text-align: center;
-        }
-
-        table tbody tr:hover {
-            background: #ecfdf5;
-            transition: 0.2s ease;
-        }
-
-        .badge {
-            padding: 0.5em 0.75em;
-            font-size: 0.875rem;
-        }
-    </style>
-
-@endsection
+@endpush
