@@ -100,5 +100,4 @@ class UserController extends Controller
 
         return back()->with('success', 'Berhasil Mengubah Password');
     }
-
 }
