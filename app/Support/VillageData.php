@@ -33,7 +33,9 @@ class VillageData
             ->first();
 
         $profile = self::profile();
-        $total = (int) ($row->total ?? 0);
+        $total = $profile?->population_count
+            ? (int) $profile->population_count
+            : (int) ($row->total ?? 0);
         $areaHa = $profile?->areaInHectares();
 
         return [

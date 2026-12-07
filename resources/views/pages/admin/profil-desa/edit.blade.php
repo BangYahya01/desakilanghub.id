@@ -73,6 +73,12 @@
                             max="999999" value="{{ old('families_count', $profile->families_count) }}">
                         <small class="form-text text-muted">Kosongkan jika belum diketahui.</small>
                     </div>
+                    <div class="col-md-4 form-group">
+                        <label for="population_count">Jumlah Penduduk</label>
+                        <input type="number" class="form-control" id="population_count" name="population_count" min="0"
+                            max="9999999" value="{{ old('population_count', $profile->population_count) }}"
+                            placeholder="Contoh: 6599">
+                    </div>
                 </div>
             </div>
         </div>

@@ -104,6 +104,62 @@
             </div>
         </div>
 
+        {{-- ================= PROFIL & PERANGKAT DESA ================= --}}
+        <div class="mb-6">
+            <div class="mb-4 flex items-center justify-between gap-3">
+                <h2 class="text-base font-bold text-gray-900">Profil &amp; Perangkat Desa</h2>
+                <div class="flex items-center gap-2">
+                    <a href="/admin/perangkat-desa"
+                        class="text-xs font-semibold text-gray-500 text-decoration-none transition-colors hover:text-gray-900">Kelola
+                        Staf</a>
+                    <a href="/admin/profil-desa"
+                        class="text-xs font-semibold text-emerald-600 text-decoration-none transition-colors hover:text-emerald-700">Edit
+                        Profil</a>
+                </div>
+            </div>
+
+            <div class="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+                    <p class="text-xs font-medium text-gray-500">Luas Wilayah</p>
+                    <p class="mt-2 text-2xl font-bold text-gray-900">{{ $profile?->area ?: 'Belum diisi' }}</p>
+                </div>
+                <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+                    <p class="text-xs font-medium text-gray-500">Nomor WhatsApp</p>
+                    @if (filled($profile?->phone))
+                        <a href="https://wa.me/{{ $profile->whatsappNumber() }}" target="_blank" rel="noopener"
+                            class="mt-2 block text-lg font-bold text-emerald-600 text-decoration-none hover:text-emerald-700">
+                            {{ $profile->phone }}
+                        </a>
+                    @else
+                        <p class="mt-2 text-lg font-bold text-gray-900">Belum diisi</p>
+                    @endif
+                </div>
+                <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+                    <p class="text-xs font-medium text-gray-500">Jumlah Penduduk</p>
+                    <p class="mt-2 text-2xl font-bold text-gray-900">{{ $rupiah($totalResidents) }} jiwa</p>
+                </div>
+            </div>
+
+            <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+                <div class="flex items-center justify-between border-b border-gray-100 px-6 py-4">
+                    <h3 class="text-sm font-bold text-gray-900">Data Staf Desa</h3>
+                    <span class="text-xs font-medium text-gray-500">{{ $officials->count() }} perangkat</span>
+                </div>
+                <div class="grid grid-cols-1 gap-px bg-gray-100 md:grid-cols-2 xl:grid-cols-3">
+                    @forelse ($officials as $official)
+                        <div class="bg-white px-5 py-4">
+                            <p class="text-sm font-bold text-gray-900">{{ $official->name ?: 'Belum diisi' }}</p>
+                            <p class="mt-1 text-xs text-gray-500">{{ $official->position }}</p>
+                        </div>
+                    @empty
+                        <div class="col-span-full bg-white px-6 py-10 text-center text-sm text-gray-500">
+                            Belum ada data perangkat desa.
+                        </div>
+                    @endforelse
+                </div>
+            </div>
+        </div>
+
         {{-- ================= DATA PENDUDUK TERBARU (table) ================= --}}
         <div class="mb-6">
             <div class="mb-4 flex items-center justify-between gap-3">

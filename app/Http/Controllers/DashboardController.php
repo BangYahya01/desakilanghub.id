@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\complaint;
 use App\Models\Resident;
 use App\Models\User;
+use App\Models\VillageOfficial;
+use App\Models\VillageProfile;
 use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
@@ -25,7 +27,11 @@ class DashboardController extends Controller
     private function adminDashboard()
     {
         // Statistik untuk Admin
-        $totalResidents = Resident::count();
+        $profile = VillageProfile::current();
+        $officials = VillageOfficial::ordered()->get();
+        $totalResidents = $profile?->population_count
+            ? (int) $profile->population_count
+            : Resident::count();
         $totalComplaints = complaint::count();
         $newComplaints = complaint::where('status', 'new')->count();
         $processingComplaints = complaint::where('status', 'processing')->count();
@@ -77,7 +83,9 @@ class DashboardController extends Controller
             'recentResidents',
             'genderMale',
             'genderFemale',
-            'ageGroups'
+            'ageGroups',
+            'profile',
+            'officials'
         ));
     }
 

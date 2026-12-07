@@ -9,6 +9,7 @@
     $kaur = $grouped->get('kaur') ?? collect();
     $kadus = $grouped->get('kadus') ?? collect();
     $bpd = $grouped->get('bpd') ?? collect();
+    $lembaga = $grouped->get('lembaga') ?? collect();
 @endphp
 
 @section('content')
@@ -181,19 +182,19 @@
             </div>
 
             <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3">
-                @foreach ([
-        ['fa-hands-helping', 'LPMD', 'Lembaga Pemberdayaan Masyarakat Desa'],
-        ['fa-female', 'PKK', 'Pemberdayaan Kesejahteraan Keluarga'],
-        ['fa-user-graduate', 'Karang Taruna', 'Organisasi kepemudaan desa'],
-    ] as [$icon, $title, $desc])
+                @forelse ($lembaga as $official)
                     <div class="wp-card wp-card-hover p-7 text-center">
                         <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eaf3fe] text-xl text-[#2f80ed]">
-                            <i class="fas {{ $icon }}"></i>
+                            <i class="fas fa-user"></i>
                         </span>
-                        <h3 class="mt-4 text-sm font-bold text-[#043873]">{{ $title }}</h3>
-                        <p class="mt-1.5 text-xs leading-relaxed text-[#556987]">{{ $desc }}</p>
+                        <h3 class="mt-4 text-sm font-bold text-[#043873]">{{ $official->name }}</h3>
+                        <p class="mt-1.5 text-xs leading-relaxed text-[#556987]">{{ $official->position }}</p>
                     </div>
-                @endforeach
+                @empty
+                    <div class="wp-card p-7 text-sm text-[#8aa0b8] sm:col-span-3">
+                        Belum ada data staf desa.
+                    </div>
+                @endforelse
             </div>
         </div>
     </section>
