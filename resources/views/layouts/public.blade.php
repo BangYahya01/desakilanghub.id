@@ -40,6 +40,26 @@
     <x-public.nav />
 
     <main>
+        @if (session('success') || session('error'))
+            <div class="mx-auto max-w-6xl px-5 pt-6 sm:px-6 lg:px-8">
+                @if (session('success'))
+                    <div class="flex items-start gap-3 rounded-xl border border-[#bfdbfe] bg-[#eef6ff] px-4 py-3 text-[#043873]"
+                        role="status">
+                        <i class="fas fa-circle-check mt-0.5 text-[#2f80ed]"></i>
+                        <p class="text-sm">{{ session('success') }}</p>
+                    </div>
+                @endif
+
+                @if (session('error'))
+                    <div class="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-red-800"
+                        role="alert">
+                        <i class="fas fa-circle-exclamation mt-0.5 text-red-500"></i>
+                        <p class="text-sm">{{ session('error') }}</p>
+                    </div>
+                @endif
+            </div>
+        @endif
+
         @yield('content')
     </main>
 
