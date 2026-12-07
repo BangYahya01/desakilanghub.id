@@ -4,7 +4,6 @@
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
-@source '../**/*.jsx';
 
 @theme {
     --font-sans: "Inter", "Nunito", ui-sans-serif, system-ui, -apple-system,

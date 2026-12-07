@@ -26,14 +26,6 @@
         </form>
     </div>
 
-    @if (session('success'))
-        <div class="mb-4 flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
-            role="alert">
-            <i class="fas fa-check-circle"></i>
-            {{ session('success') }}
-        </div>
-    @endif
-
     {{-- ================= RINGKASAN (tinggi natural — tanpa h-[90px] agar angka tak meluber) ================= --}}
     <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div
