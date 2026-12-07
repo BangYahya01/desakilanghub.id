@@ -6,7 +6,7 @@
         <h1 class="h3 mb-0 text-gray-800">Detail Profil</h1>
     </div>
 
-    <form action="/profile/{{ auth()->user()->id }}" method="post">
+    <form action="/profile" method="post">
         @csrf
         @method('PUT')
 

@@ -10,17 +10,12 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    // Halaman login
-    public function login()
+    // Beranda publik
+    public function beranda()
     {
-        // Jika user sudah login, redirect ke dashboard
-        if (Auth::check()) {
-            return redirect('/dashboard');
-        }
-
         $news = \App\Models\News::where('published', true)->orderBy('created_at', 'desc')->take(5)->get();
 
-        return view('pages.auth.login', compact('news'));
+        return view('pages.home', compact('news'));
     }
 
     // Halaman form login (terpisah dari landing page)

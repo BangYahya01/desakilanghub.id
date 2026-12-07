@@ -18,8 +18,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Vite (Tailwind public theme + React top navigation) -->
-    @vite(['resources/css/public.css', 'resources/js/top-nav.jsx'])
+    <!-- Vite (Tailwind public theme) -->
+    @vite(['resources/css/public.css'])
 
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -37,9 +37,7 @@
 
 <body class="wp min-h-screen bg-white text-[#556987] antialiased">
 
-    <div id="top-nav-root"
-        data-pathname="{{ request()->path() === '/' ? '/' : '/' . request()->path() }}"
-        data-logo="{{ asset('galeri/Kabkilang1.jpeg') }}"></div>
+    <x-public.nav />
 
     <main>
         @yield('content')

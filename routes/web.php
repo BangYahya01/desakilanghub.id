@@ -15,7 +15,7 @@ use App\Http\Controllers\VillageOfficialController;
 use App\Http\Controllers\VillageProfileController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [AuthController::class, 'login'])->name('login');
+Route::get('/', [AuthController::class, 'beranda'])->name('beranda');
 
 // Village Info (Public - bisa diakses tanpa login)
 Route::get('/profil-desa', [VillageInfoController::class, 'profilDesa']);
@@ -34,7 +34,7 @@ Route::get('/berita/{news}', [NewsController::class, 'show']);
 Route::get('/berita', [NewsController::class, 'publicIndex']);
 
 // Auth
-Route::get('/login', [AuthController::class, 'loginView'])->name('loginView');
+Route::get('/login', [AuthController::class, 'loginView'])->name('login');
 Route::post('/login', [AuthController::class, 'authenticate'])->middleware(['throttle:5,1']);
 Route::post('/logout', [AuthController::class, 'logout']);
 Route::get('/register', [AuthController::class, 'registerView']);
@@ -66,11 +66,11 @@ Route::post('/user/{id}/reject', [AuthController::class, 'reject'])->middleware(
 
 // Profile
 Route::get('/profile', [UserController::class, 'profile_view'])->middleware(['auth', 'role:Admin,User']);
-Route::put('/profile/{userId}', [UserController::class, 'update_profile'])->middleware(['auth', 'role:Admin,User']);
+Route::put('/profile', [UserController::class, 'update_profile'])->middleware(['auth', 'role:Admin,User']);
 
 // Change Password
 Route::get('/change-password', [UserController::class, 'change_password_view'])->middleware(['auth', 'role:Admin,User']);
-Route::post('/change-password/{userId}', [UserController::class, 'change_password'])->middleware(['auth', 'role:Admin,User']);
+Route::post('/change-password', [UserController::class, 'change_password'])->middleware(['auth', 'role:Admin,User']);
 
 // complaint - User
 Route::get('/complaint', [ComplaintController::class, 'index'])->middleware(['auth', 'role:User']);

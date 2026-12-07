@@ -3,7 +3,6 @@
 namespace App\Http\Middleware;
 
 use App\Models\Role;
-use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -18,14 +17,14 @@ class RoleMiddleware
         // Jika user belum login
         if (! Auth::check()) {
             // Redirect ke halaman login
-            return redirect()->route('loginView');
+            return redirect()->route('login');
         }
 
-        $rolename = Role::find(Auth::user()->role_id)->name;
+        $rolename = Role::find(Auth::user()->role_id)?->name;
 
-        if (! in_array($rolename, $roles)) {
+        if (! in_array($rolename, $roles, true)) {
             // Redirect ke halaman login (atau halaman error, tergantung kebutuhan)
-            return redirect()->route('loginView'); // Atau, return abort(403, 'Unauthorized.');
+            return abort(403, 'Anda tidak memiliki akses ke halaman ini.');
         }
 
         // Jika sudah login dan memiliki peran yang sesuai, lanjutkan request

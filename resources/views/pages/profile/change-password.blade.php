@@ -8,7 +8,7 @@
 
     <div class="row">
         <div class="col">
-            <form action="/change-password/{{ auth()->user()->id }}" method="post">
+            <form action="/change-password" method="post">
                 @csrf
                 @method('POST')
 

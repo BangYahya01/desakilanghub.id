@@ -1,5 +1,3 @@
-import './bootstrap';
-
 // Konfirmasi aksi penting (hapus/tolak/dll) untuk semua form bertanda data-confirm
 document.addEventListener('submit', function (e) {
     const form = e.target;

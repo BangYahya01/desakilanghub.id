@@ -167,7 +167,7 @@
                                     <hr>
 
                                     <div class="text-center">
-                                        <a class="small" href="{{ route('loginView') }}">Login</a>
+                                        <a class="small" href="{{ route('login') }}">Login</a>
                                     </div>
 
                                 </div>
