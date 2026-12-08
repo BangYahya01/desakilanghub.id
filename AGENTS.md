@@ -15,10 +15,13 @@ UI, docs, and business terms are in **Indonesian** — keep user-facing strings 
 
 ## Environment / database
 
-- Local `.env` uses **MySQL** (`DB_CONNECTION=mysql`, db `Desa_Kilang`). `.env.example`
-  defaults to sqlite — trust the actual `.env` for local work.
-- Tests run on sqlite `:memory:` (see `phpunit.xml`); no MySQL needed for `php artisan test`.
-- `.env` is gitignored; never commit it. `APP_KEY` is set per environment.
+- `.env` disiapkan untuk **produksi InfinityFree** (MySQL). Isi `DB_HOST`, `DB_DATABASE`,
+  `DB_USERNAME`, dan `DB_PASSWORD` dari Control Panel InfinityFree sebelum deploy.
+- `.env.local` (gitignored) dipakai untuk **development lokal** dengan SQLite. Jalankan perintah
+  lokal dengan `--env=local`, misalnya `php artisan serve --env=local` atau
+  `php artisan migrate --seed --env=local`.
+- Tes berjalan di sqlite `:memory:` (lihat `phpunit.xml`); tidak perlu MySQL untuk `php artisan test`.
+- File `.env` dan `.env.local` gitignored; jangan commit. `APP_KEY` dipertahankan per environment.
 
 ## Auth & roles
 

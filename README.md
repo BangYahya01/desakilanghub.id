@@ -35,6 +35,14 @@ php artisan serve
 
 Akun seed: `admin@gmail.com` / `password`.
 
+`.env` utama dipakai untuk produksi (MySQL InfinityFree). Untuk development tanpa MySQL,
+buat `.env.local` (gitignored) dengan `DB_CONNECTION=sqlite`, lalu jalankan:
+
+```bash
+php artisan migrate --seed --env=local
+php artisan serve --env=local
+```
+
 ## Perintah
 
 ```bash
