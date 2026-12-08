@@ -52,6 +52,9 @@ UI, docs, and business terms are in **Indonesian** — keep user-facing strings 
   - Complaints move files to `public/storage/upload/...` (legacy).
   - Gallery moves files to `public/galeri/` (path stored as `galeri/...`).
   - News moves files to `public/news/` (served directly).
+  - Village official photos move to `public/perangkat-desa/` (path stored as
+    `perangkat-desa/...`), via `VillageOfficialController`.
+  - Village documents move to `public/dokumen/` (path stored as `dokumen/...`).
   - Resident import temp files go to `storage/app/imports`.
 - New work should use the `public` disk (`storage/app/public`) + `php artisan storage:link`.
 

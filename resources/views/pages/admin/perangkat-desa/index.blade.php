@@ -41,7 +41,18 @@
                         <tr class="ak-row">
                             <td class="ak-td text-center">{{ $official->sort_order }}</td>
                             <td class="ak-td font-semibold text-gray-900">
-                                {{ filled($official->name) ? $official->name : '—' }}
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gray-100 text-xs font-bold text-gray-500">
+                                        @if ($official->photo_url)
+                                            <img src="{{ $official->photo_url }}" alt="Foto {{ $official->name }}"
+                                                class="h-full w-full object-cover">
+                                        @else
+                                            {{ $official->initials }}
+                                        @endif
+                                    </span>
+                                    <span>{{ filled($official->name) ? $official->name : '—' }}</span>
+                                </div>
                             </td>
                             <td class="ak-td">{{ $official->position }}</td>
                             <td class="ak-td">

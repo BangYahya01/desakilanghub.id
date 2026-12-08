@@ -55,8 +55,9 @@ php artisan serve --env=local --no-reload
 1. Isi kredensial database di `.env` (`DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`)
    dan pastikan `APP_URL` sesuai domain.
 2. Impor database lewat phpMyAdmin: gunakan `database/exports/infinityfree-full.sql` untuk
-   instalasi baru, atau `infinityfree-schema.sql` bila memulihkan data lama. Penjelasan
-   lengkap ada di `database/exports/README.md`.
+   instalasi baru. Jika database lama **sudah berisi data**, jangan impor file schema —
+   jalankan `database/exports/infinityfree-upgrade.sql` (hanya menambah kolom baru).
+   Penjelasan lengkap ada di `database/exports/README.md`.
 3. Konfigurasi secrets/variable GitHub Actions: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`,
    dan `FTP_SERVER_DIR` (misalnya `htdocs/`).
 4. Push ke branch `main`; workflow `.github/workflows/deploy-infinityfree.yml` akan

@@ -268,6 +268,7 @@ CREATE TABLE `village_officials` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
   `position` varchar(255) NOT NULL,
+  `photo_path` varchar(255) DEFAULT NULL,
   `category` varchar(30) NOT NULL DEFAULT 'lain',
   `period` varchar(255) DEFAULT NULL,
   `sort_order` smallint(5) unsigned NOT NULL DEFAULT 0,

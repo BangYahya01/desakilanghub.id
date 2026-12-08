@@ -28,9 +28,14 @@
     <section class="mx-auto max-w-6xl px-5 py-14 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <div class="rounded-2xl bg-[#043873] p-8 text-white lg:col-span-1">
-                <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-2xl text-[#ffe492]">
-                    <i class="fas fa-user-tie"></i>
-                </span>
+                @if ($kepalaDesa?->photo_url)
+                    <img src="{{ $kepalaDesa->photo_url }}" alt="Foto {{ $kepalaDesa->name }}"
+                        class="h-20 w-20 rounded-2xl object-cover ring-2 ring-white/20">
+                @else
+                    <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-2xl text-[#ffe492]">
+                        <i class="fas fa-user-tie"></i>
+                    </span>
+                @endif
                 <p class="mt-5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#9fc3ee]">Kepala Desa</p>
                 <h2 class="mt-2 text-xl font-extrabold leading-snug">
                     {{ filled($kepalaDesa?->name) ? $kepalaDesa->name : 'Belum diisi' }}
@@ -46,9 +51,14 @@
 
             <div class="wp-card p-8 lg:col-span-2">
                 <div class="flex items-start gap-4">
-                    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#eaf3fe] text-[#2f80ed]">
-                        <i class="fas fa-user-cog"></i>
-                    </span>
+                    @if ($sekretaris?->photo_url)
+                        <img src="{{ $sekretaris->photo_url }}" alt="Foto {{ $sekretaris->name }}"
+                            class="h-12 w-12 shrink-0 rounded-xl object-cover ring-1 ring-[#dce9f8]">
+                    @else
+                        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#eaf3fe] text-[#2f80ed]">
+                            <i class="fas fa-user-cog"></i>
+                        </span>
+                    @endif
                     <div>
                         <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8aa0b8]">Sekretaris Desa</p>
                         <h2 class="mt-1 text-lg font-bold text-[#043873]">
@@ -96,7 +106,7 @@
                     <ul class="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                         @forelse ($kaur as $official)
                             <li class="flex items-center gap-2.5 rounded-lg bg-[#f7fafd] px-3 py-2.5 text-sm text-[#475569]">
-                                <i class="fas fa-circle text-[5px] text-[#4f9cf9]"></i>
+                                <x-public.official-avatar :official="$official" size="h-8 w-8" />
                                 <span>
                                     {{ filled($official->name) ? $official->name : $official->position }}
                                     @if (filled($official->name) && filled($official->position))
@@ -120,7 +130,7 @@
                     <ul class="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                         @forelse ($kadus as $official)
                             <li class="flex items-center gap-2.5 rounded-lg bg-[#f7fafd] px-3 py-2.5 text-sm text-[#475569]">
-                                <i class="fas fa-circle text-[5px] text-[#4f9cf9]"></i>
+                                <x-public.official-avatar :official="$official" size="h-8 w-8" />
                                 <span>
                                     {{ filled($official->name) ? $official->name : $official->position }}
                                     @if (filled($official->name) && filled($official->position))
@@ -155,9 +165,8 @@
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-2 lg:grid-cols-1">
                 @forelse ($bpd as $official)
                     <div class="wp-card flex items-center gap-4 p-5">
-                        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#eaf3fe] text-[#2f80ed]">
-                            <i class="fas fa-user-tie"></i>
-                        </span>
+                        <x-public.official-avatar :official="$official" size="h-11 w-11" rounded="rounded-xl"
+                            text="text-xs" />
                         <div>
                             <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8aa0b8]">{{ $official->position }}</p>
                             <p class="mt-0.5 text-sm font-bold text-[#043873]">
@@ -184,9 +193,8 @@
             <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3">
                 @forelse ($lembaga as $official)
                     <div class="wp-card wp-card-hover p-7 text-center">
-                        <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eaf3fe] text-xl text-[#2f80ed]">
-                            <i class="fas fa-user"></i>
-                        </span>
+                        <x-public.official-avatar :official="$official" size="h-14 w-14" rounded="rounded-2xl"
+                            text="text-base" class="mx-auto" />
                         <h3 class="mt-4 text-sm font-bold text-[#043873]">{{ $official->name }}</h3>
                         <p class="mt-1.5 text-xs leading-relaxed text-[#556987]">{{ $official->position }}</p>
                     </div>

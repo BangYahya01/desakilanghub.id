@@ -18,7 +18,7 @@
             <h2 class="ak-card-title">Form Tambah Perangkat</h2>
         </div>
         <div class="ak-card-body">
-            <form action="/admin/perangkat-desa" method="POST">
+            <form action="/admin/perangkat-desa" method="POST" enctype="multipart/form-data">
                 @csrf
                 @include('pages.admin.perangkat-desa._form', ['official' => null])
 

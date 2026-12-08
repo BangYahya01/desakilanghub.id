@@ -147,9 +147,20 @@
                 </div>
                 <div class="grid grid-cols-1 gap-px bg-gray-100 md:grid-cols-2 xl:grid-cols-3">
                     @forelse ($officials as $official)
-                        <div class="bg-white px-5 py-4">
-                            <p class="text-sm font-bold text-gray-900">{{ $official->name ?: 'Belum diisi' }}</p>
-                            <p class="mt-1 text-xs text-gray-500">{{ $official->position }}</p>
+                        <div class="flex items-center gap-3 bg-white px-5 py-4">
+                            <span
+                                class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gray-100 text-xs font-bold text-gray-500">
+                                @if ($official->photo_url)
+                                    <img src="{{ $official->photo_url }}" alt="Foto {{ $official->name }}"
+                                        class="h-full w-full object-cover">
+                                @else
+                                    {{ $official->initials }}
+                                @endif
+                            </span>
+                            <div class="min-w-0">
+                                <p class="truncate text-sm font-bold text-gray-900">{{ $official->name ?: 'Belum diisi' }}</p>
+                                <p class="mt-1 truncate text-xs text-gray-500">{{ $official->position }}</p>
+                            </div>
                         </div>
                     @empty
                         <div class="col-span-full bg-white px-6 py-10 text-center text-sm text-gray-500">

@@ -18,7 +18,7 @@
             <h2 class="ak-card-title">Form Edit Perangkat</h2>
         </div>
         <div class="ak-card-body">
-            <form action="/admin/perangkat-desa/{{ $official->id }}" method="POST">
+            <form action="/admin/perangkat-desa/{{ $official->id }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
                 @include('pages.admin.perangkat-desa._form', ['official' => $official])
