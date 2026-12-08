@@ -6,7 +6,8 @@
 -- WAJIB backup database (phpMyAdmin > Export) sebelum menjalankan.
 -- ============================================================
 
--- 1) village_profiles.population_count (migrasi 2026_12_07)
+-- 1) village_profiles.population_count — kolom lama, dipertahankan agar
+--    kompatibel. Aplikasi kini menghitung jumlah penduduk dari tabel residents.
 SET @has_population_count := (
     SELECT COUNT(*)
     FROM information_schema.COLUMNS

@@ -7,6 +7,7 @@ use App\Models\Resident;
 use App\Models\User;
 use App\Models\VillageOfficial;
 use App\Models\VillageProfile;
+use App\Support\VillageData;
 use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
@@ -29,9 +30,8 @@ class DashboardController extends Controller
         // Statistik untuk Admin
         $profile = VillageProfile::current();
         $officials = VillageOfficial::ordered()->get();
-        $totalResidents = $profile?->population_count
-            ? (int) $profile->population_count
-            : Resident::count();
+        $villageStats = VillageData::stats();
+        $totalResidents = $villageStats['total'];
         $totalComplaints = complaint::count();
         $newComplaints = complaint::where('status', 'new')->count();
         $processingComplaints = complaint::where('status', 'processing')->count();
@@ -48,11 +48,11 @@ class DashboardController extends Controller
 
         // Penduduk terbaru + demografi (untuk table & analisis demografi)
         $recentResidents = Resident::orderBy('created_at', 'desc')->limit(6)->get();
-        $genderMale = Resident::where('gender', 'male')->count();
-        $genderFemale = Resident::where('gender', 'female')->count();
+        $genderMale = $villageStats['male'];
+        $genderFemale = $villageStats['female'];
 
         $ageGroups = ['0-14' => 0, '15-24' => 0, '25-44' => 0, '45-64' => 0, '65+' => 0];
-        foreach (Resident::pluck('birth_date') as $birthDate) {
+        foreach (Resident::where('status', 'active')->pluck('birth_date') as $birthDate) {
             if (! $birthDate) {
                 continue;
             }

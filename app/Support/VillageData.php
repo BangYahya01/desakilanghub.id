@@ -21,6 +21,9 @@ class VillageData
     /**
      * Ringkasan kependudukan desa.
      *
+     * Semua angka penduduk dihitung dari tabel residents (status aktif) agar
+     * dashboard, halaman publik, dan statistik penduduk selalu sama.
+     *
      * @return array{total:int, male:int, female:int, families:?int, hamlets:?int, area:?string, density:?int}
      */
     public static function stats(): array
@@ -33,9 +36,7 @@ class VillageData
             ->first();
 
         $profile = self::profile();
-        $total = $profile?->population_count
-            ? (int) $profile->population_count
-            : (int) ($row->total ?? 0);
+        $total = (int) ($row->total ?? 0);
         $areaHa = $profile?->areaInHectares();
 
         return [

@@ -8,6 +8,34 @@
         </div>
     </div>
 
+    @php
+        $activeRow = collect($rows)->firstWhere('code', 'active') ?? ['male' => 0, 'female' => 0, 'total' => 0];
+    @endphp
+
+    {{-- Ringkasan: angka yang sama dipakai dashboard & profil desa --}}
+    <div class="mb-6 grid grid-cols-2 gap-4 xl:grid-cols-4">
+        <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <p class="text-xs font-medium text-gray-500">Jumlah Penduduk</p>
+            <p class="mt-2 text-2xl font-bold text-gray-900">{{ number_format($totals['active'], 0, ',', '.') }}</p>
+            <p class="mt-1 text-xs text-gray-400">Berstatus aktif</p>
+        </div>
+        <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <p class="text-xs font-medium text-gray-500">Laki-laki</p>
+            <p class="mt-2 text-2xl font-bold text-gray-900">{{ number_format($activeRow['male'], 0, ',', '.') }}</p>
+            <p class="mt-1 text-xs text-gray-400">Penduduk aktif</p>
+        </div>
+        <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <p class="text-xs font-medium text-gray-500">Perempuan</p>
+            <p class="mt-2 text-2xl font-bold text-gray-900">{{ number_format($activeRow['female'], 0, ',', '.') }}</p>
+            <p class="mt-1 text-xs text-gray-400">Penduduk aktif</p>
+        </div>
+        <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <p class="text-xs font-medium text-gray-500">Total Data</p>
+            <p class="mt-2 text-2xl font-bold text-gray-900">{{ number_format($totals['total'], 0, ',', '.') }}</p>
+            <p class="mt-1 text-xs text-gray-400">Aktif, pindah, almarhum</p>
+        </div>
+    </div>
+
     {{-- Toolbar & Filter --}}
     <div class="mb-6 flex flex-col gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm lg:flex-row lg:items-center lg:justify-between">
         <div class="flex flex-wrap items-center gap-2">

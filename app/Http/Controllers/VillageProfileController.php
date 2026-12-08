@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\VillageProfile;
+use App\Support\VillageData;
 use Illuminate\Http\Request;
 
 class VillageProfileController extends Controller
@@ -13,8 +14,9 @@ class VillageProfileController extends Controller
     public function edit()
     {
         $profile = VillageProfile::current() ?? new VillageProfile;
+        $populationCount = VillageData::stats()['total'];
 
-        return view('pages.admin.profil-desa.edit', compact('profile'));
+        return view('pages.admin.profil-desa.edit', compact('profile', 'populationCount'));
     }
 
     /**
@@ -33,7 +35,6 @@ class VillageProfileController extends Controller
             'area' => ['nullable', 'string', 'max:50'],
             'hamlets_count' => ['nullable', 'integer', 'min:0', 'max:999'],
             'families_count' => ['nullable', 'integer', 'min:0', 'max:999999'],
-            'population_count' => ['nullable', 'integer', 'min:0', 'max:9999999'],
             'address' => ['nullable', 'string', 'max:255'],
             'phone' => ['nullable', 'string', 'max:30'],
             'email' => ['nullable', 'email', 'max:100'],

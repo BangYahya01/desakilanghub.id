@@ -95,13 +95,18 @@
                     </div>
 
                     <div>
-                        <label for="population_count" class="ak-label">Jumlah Penduduk</label>
-                        <input type="number" id="population_count" name="population_count" min="0" max="9999999"
-                            value="{{ old('population_count', $profile->population_count) }}"
-                            class="ak-input @error('population_count') ak-input-error @enderror" placeholder="6599">
-                        @error('population_count')
-                            <p class="ak-error">{{ $message }}</p>
-                        @enderror
+                        <span class="ak-label">Jumlah Penduduk</span>
+                        <div
+                            class="flex items-center justify-between gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3">
+                            <p class="text-2xl font-bold text-gray-900">
+                                {{ number_format($populationCount ?? 0, 0, ',', '.') }}
+                                <span class="text-sm font-medium text-gray-500">jiwa</span>
+                            </p>
+                            <a href="/resident" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700">
+                                Kelola Data Penduduk
+                            </a>
+                        </div>
+                        <p class="ak-help">Dihitung otomatis dari data penduduk berstatus aktif.</p>
                     </div>
                 </div>
             </div>

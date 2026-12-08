@@ -12,6 +12,8 @@ seluruh halaman dirender server. Antarmuka dan istilah bisnis memakai Bahasa Ind
 - **Admin**: dashboard, data penduduk (import/export Excel), akun warga,
   aduan warga, keuangan (pemasukan/pengeluaran), berita, galeri, profil desa,
   perangkat desa, dan dokumen transparansi.
+- **Data terintegrasi**: jumlah penduduk, statistik, dan profil desa dihitung
+  otomatis dari data penduduk berstatus **aktif** (tidak diisi manual).
 - **Warga**: registrasi akun (butuh persetujuan admin), profil, aduan.
 
 ## Kebutuhan
