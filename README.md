@@ -43,6 +43,13 @@ php artisan migrate --seed --env=local
 php artisan serve --env=local
 ```
 
+Jika di Windows muncul `Failed to listen on 127.0.0.1:8000 (reason: ?)`, tambahkan
+`--no-reload`:
+
+```bash
+php artisan serve --env=local --no-reload
+```
+
 ## Deploy ke InfinityFree
 
 1. Isi kredensial database di `.env` (`DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`)
