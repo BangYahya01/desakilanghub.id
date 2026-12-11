@@ -12,7 +12,7 @@
     <x-public.hero eyebrow="Pelayanan" icon="fa-concierge-bell" title="Layanan {{ $villageName }}"
         subtitle="Informasi layanan yang tersedia di Kantor Desa, mulai dari surat keterangan, administrasi kependudukan, bantuan sosial, hingga perizinan.">
         <a href="#surat-desa" class="wp-btn wp-btn-yellow">
-            <i class="fas fa-file-word"></i> Template Surat
+            <i class="fas fa-file-signature"></i> Persyaratan Surat
         </a>
         <a href="#jam"
             class="wp-btn border border-white/20 bg-white/5 text-white backdrop-blur hover:bg-white hover:text-[#043873]">
@@ -23,7 +23,7 @@
     <div class="mx-auto max-w-6xl px-5 py-12 sm:px-6 lg:px-8">
         {{-- Navigasi cepat --}}
         <nav aria-label="Navigasi layanan" class="mb-10 flex flex-wrap gap-2">
-            <a href="#surat-desa" class="wp-nav-pill"><i class="fas fa-file-word text-[#4f9cf9]"></i> Surat Desa</a>
+            <a href="#surat-desa" class="wp-nav-pill"><i class="fas fa-file-signature text-[#4f9cf9]"></i> Persyaratan Surat</a>
             <a href="#administrasi" class="wp-nav-pill"><i class="fas fa-file-alt text-[#4f9cf9]"></i> Administrasi</a>
             <a href="#sosial" class="wp-nav-pill"><i class="fas fa-hand-holding-heart text-[#4f9cf9]"></i> Sosial</a>
             <a href="#perizinan" class="wp-nav-pill"><i class="fas fa-file-contract text-[#4f9cf9]"></i> Perizinan</a>
@@ -32,153 +32,51 @@
             <a href="#kontak" class="wp-nav-pill"><i class="fas fa-headset text-[#4f9cf9]"></i> Kontak</a>
         </nav>
 
-        {{-- Template Surat --}}
+        {{-- Persyaratan Surat --}}
         <section id="surat-desa" class="wp-scroll-mt">
             <div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <span class="wp-eyebrow"><i class="fas fa-download"></i> Unduhan</span>
-                    <h2 class="wp-title-sm mt-3">Template Surat Desa</h2>
-                    <p class="mt-2 text-sm text-[#556987]">Unduh formulir dalam format Word, isi, lalu bawa ke kantor desa
-                        beserta dokumen persyaratan.</p>
+                    <span class="wp-eyebrow"><i class="fas fa-file-signature"></i> Jenis Surat</span>
+                    <h2 class="wp-title-sm mt-3">Persyaratan Pembuatan Surat</h2>
+                    <p class="mt-2 text-sm text-[#556987]">Lihat daftar syarat yang perlu disiapkan sebelum datang ke kantor desa.</p>
                 </div>
             </div>
 
-            <div class="wp-card overflow-hidden">
-                <form action="/layanan-desa" method="GET"
-                    class="grid grid-cols-1 gap-3 border-b border-[#eef4fb] bg-[#f7fafd] p-5 sm:grid-cols-2 lg:grid-cols-4">
-                    <input type="hidden" name="jenis" value="surat-desa">
-                    <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama / deskripsi"
-                        class="w-full rounded-xl border border-[#dbe6f3] bg-white px-3.5 py-2.5 text-sm text-[#043873] placeholder-[#9fb3c8] focus:border-[#4f9cf9] focus:outline-none focus:ring-2 focus:ring-[#4f9cf9]/20">
-                    <select name="kategori"
-                        class="w-full rounded-xl border border-[#dbe6f3] bg-white px-3.5 py-2.5 text-sm text-[#043873] focus:border-[#4f9cf9] focus:outline-none focus:ring-2 focus:ring-[#4f9cf9]/20">
-                        <option value="">Semua Kategori</option>
-                        <option value="Kependudukan" {{ request('kategori') === 'Kependudukan' ? 'selected' : '' }}>Kependudukan</option>
-                        <option value="Administrasi" {{ request('kategori') === 'Administrasi' ? 'selected' : '' }}>Administrasi</option>
-                        <option value="Umum" {{ request('kategori') === 'Umum' ? 'selected' : '' }}>Umum</option>
-                    </select>
-                    <select name="ext"
-                        class="w-full rounded-xl border border-[#dbe6f3] bg-white px-3.5 py-2.5 text-sm text-[#043873] focus:border-[#4f9cf9] focus:outline-none focus:ring-2 focus:ring-[#4f9cf9]/20">
-                        <option value="all" {{ request('ext') === 'all' ? 'selected' : '' }}>Semua Ekstensi</option>
-                        <option value="docx" {{ request('ext') === 'docx' ? 'selected' : '' }}>DOCX</option>
-                        <option value="rtf" {{ request('ext') === 'rtf' ? 'selected' : '' }}>RTF</option>
-                        <option value="doc" {{ request('ext') === 'doc' ? 'selected' : '' }}>DOC</option>
-                    </select>
-                    <button type="submit" class="wp-btn wp-btn-primary w-full">
-                        <i class="fas fa-filter"></i> Terapkan Filter
-                    </button>
-                </form>
+            @if ($letters->isNotEmpty())
+                <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                    @foreach ($letters as $letter)
+                        <div class="wp-card p-6">
+                            <div class="flex flex-wrap items-start justify-between gap-3">
+                                <div class="min-w-0">
+                                    <h3 class="text-sm font-bold text-[#043873]">{{ $letter->name }}</h3>
+                                    @if ($letter->description)
+                                        <p class="mt-1 text-xs text-[#556987]">{{ $letter->description }}</p>
+                                    @endif
+                                </div>
+                                <span class="wp-chip shrink-0">{{ $letter->category_label }}</span>
+                            </div>
 
-                @php
-                    $dir = public_path('templates/surat');
-                    $files = [];
-                    if (is_dir($dir)) {
-                        $files = array_merge(glob($dir . '/*.docx'), glob($dir . '/*.rtf'), glob($dir . '/*.doc'));
-                    }
-                @endphp
-                @php
-                    $items = [];
-                    foreach ($files as $filePath) {
-                        $filename = basename($filePath);
-                        $url = asset('templates/surat/' . $filename);
-                        $base = pathinfo($filename, PATHINFO_FILENAME);
-                        $title = ucwords(str_replace(['_', '-'], ' ', $base));
-                        $lower = strtolower($base);
-                        $category = 'Umum';
-                        $desc = '';
-                        if (str_contains($lower, 'domisili')) {
-                            $category = 'Kependudukan';
-                            $desc = 'Surat Keterangan Domisili';
-                        } elseif (str_contains($lower, 'sktm') || str_contains($lower, 'tidak mampu')) {
-                            $category = 'Kependudukan';
-                            $desc = 'Surat Keterangan Tidak Mampu';
-                        } elseif (str_contains($lower, 'usaha')) {
-                            $category = 'Administrasi';
-                            $desc = 'Surat Keterangan Usaha';
-                        } elseif (str_contains($lower, 'kelahiran')) {
-                            $category = 'Kependudukan';
-                            $desc = 'Surat Keterangan Kelahiran';
-                        } elseif (str_contains($lower, 'kematian')) {
-                            $category = 'Kependudukan';
-                            $desc = 'Surat Keterangan Kematian';
-                        } elseif (str_contains($lower, 'ket') || str_contains($lower, 'keterangan')) {
-                            $category = 'Administrasi';
-                            $desc = 'Surat Keterangan';
-                        }
-                        $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
-                        $items[] = [
-                            'filename' => $filename,
-                            'url' => $url,
-                            'title' => $title,
-                            'category' => $category,
-                            'desc' => $desc,
-                            'ext' => $ext,
-                        ];
-                    }
-                    $q = trim(request('q', ''));
-                    $kategori = request('kategori');
-                    $extFilter = request('ext', 'all');
-                    $filtered = array_values(array_filter($items, function ($it) use ($q, $kategori, $extFilter) {
-                        if ($kategori && $it['category'] !== $kategori) {
-                            return false;
-                        }
-                        if ($extFilter && $extFilter !== 'all' && $it['ext'] !== $extFilter) {
-                            return false;
-                        }
-                        if ($q) {
-                            $hay = strtolower($it['title'] . ' ' . $it['desc'] . ' ' . $it['filename']);
-                            if (strpos($hay, strtolower($q)) === false) {
-                                return false;
-                            }
-                        }
-                        return true;
-                    }));
-                @endphp
-
-                @if (count($filtered) > 0)
-                    <div class="overflow-x-auto">
-                        <table class="min-w-full text-sm">
-                            <thead>
-                                <tr class="bg-[#043873] text-white">
-                                    <th class="px-5 py-3.5 text-left text-[10px] font-bold uppercase tracking-[0.14em]">No</th>
-                                    <th class="px-5 py-3.5 text-left text-[10px] font-bold uppercase tracking-[0.14em]">Nama Template</th>
-                                    <th class="px-5 py-3.5 text-left text-[10px] font-bold uppercase tracking-[0.14em]">Kategori</th>
-                                    <th class="px-5 py-3.5 text-left text-[10px] font-bold uppercase tracking-[0.14em]">Deskripsi</th>
-                                    <th class="px-5 py-3.5 text-center text-[10px] font-bold uppercase tracking-[0.14em]">Unduh</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-[#eef4fb]">
-                                @foreach ($filtered as $i => $row)
-                                    <tr class="transition-colors hover:bg-[#f7fafd]">
-                                        <td class="px-5 py-3.5 text-[#8aa0b8]">{{ $i + 1 }}</td>
-                                        <td class="px-5 py-3.5 font-semibold text-[#043873]">{{ $row['title'] }}</td>
-                                        <td class="px-5 py-3.5">
-                                            <span class="wp-chip">{{ $row['category'] }}</span>
-                                        </td>
-                                        <td class="px-5 py-3.5 text-[#556987]">{{ $row['desc'] ?: 'Template surat desa' }}</td>
-                                        <td class="px-5 py-3.5 text-center">
-                                            <a href="{{ $row['url'] }}" download="{{ $row['filename'] }}"
-                                                title="Unduh {{ $row['title'] }}" aria-label="Unduh template {{ $row['title'] }}"
-                                                class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#eaf3fe] text-[#2f80ed] transition-colors hover:bg-[#4f9cf9] hover:text-white">
-                                                <i class="fas fa-download text-xs"></i>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                @else
-                    <div class="flex items-start gap-3 p-6 text-sm text-[#556987]">
-                        <i class="fas fa-info-circle mt-0.5 text-[#4f9cf9]"></i>
-                        <p>
-                            Tidak ditemukan template sesuai filter. Tambahkan file <code class="rounded bg-[#eaf3fe] px-1.5 py-0.5 text-xs">.docx</code>,
-                            <code class="rounded bg-[#eaf3fe] px-1.5 py-0.5 text-xs">.rtf</code>, atau
-                            <code class="rounded bg-[#eaf3fe] px-1.5 py-0.5 text-xs">.doc</code> ke folder
-                            <code class="rounded bg-[#eaf3fe] px-1.5 py-0.5 text-xs">public/templates/surat</code>, atau ubah filter.
-                        </p>
-                    </div>
-                @endif
-            </div>
+                            @if ($letter->requirement_list)
+                                <ul class="mt-4 space-y-2.5">
+                                    @foreach ($letter->requirement_list as $requirement)
+                                        <li class="flex items-start gap-2.5 text-sm text-[#475569]">
+                                            <i class="fas fa-check-circle mt-0.5 shrink-0 text-[#4f9cf9]"></i>
+                                            <span>{{ $requirement }}</span>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            @else
+                                <p class="mt-4 text-sm text-[#8aa0b8]">Persyaratan belum dicantumkan. Silakan tanya di kantor desa.</p>
+                            @endif
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                <div class="wp-card flex items-start gap-3 p-6 text-sm text-[#556987]">
+                    <i class="fas fa-info-circle mt-0.5 text-[#4f9cf9]"></i>
+                    <p>Belum ada daftar persyaratan surat yang dipublikasikan.</p>
+                </div>
+            @endif
         </section>
 
         {{-- Layanan Administrasi --}}

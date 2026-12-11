@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             ComplaintSeeder::class,
             VillageOfficialSeeder::class,
+            LetterTemplateSeeder::class,
         ]);
     }
 }

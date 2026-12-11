@@ -61,6 +61,18 @@ class VillageProfile extends Model
     }
 
     /**
+     * URL logo desa untuk kop surat.
+     */
+    public function logoUrl(): ?string
+    {
+        if (blank($this->logo_path)) {
+            return null;
+        }
+
+        return url($this->logo_path);
+    }
+
+    /**
      * Alamat lengkap satu baris.
      */
     public function fullAddress(): string

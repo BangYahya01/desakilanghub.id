@@ -16,7 +16,7 @@
         </a>
     </div>
 
-    <form action="/admin/profil-desa" method="POST" class="space-y-6">
+    <form action="/admin/profil-desa" method="POST" enctype="multipart/form-data" class="space-y-6">
         @csrf
         @method('PUT')
 
@@ -108,6 +108,57 @@
                         </div>
                         <p class="ak-help">Dihitung otomatis dari data penduduk berstatus aktif.</p>
                     </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ak-card">
+            <div class="ak-card-head">
+                <h2 class="ak-card-title">Logo Kop Surat</h2>
+            </div>
+            <div class="ak-card-body grid grid-cols-1 gap-5 md:grid-cols-[160px_1fr] md:items-start">
+                <div>
+                    <span class="ak-label">Logo Saat Ini</span>
+                    <div
+                        class="flex h-32 w-32 items-center justify-center rounded-xl border border-dashed border-gray-300 bg-gray-50 p-3">
+                        @if ($profile->logoUrl())
+                            <img src="{{ $profile->logoUrl() }}" alt="Logo {{ $profile->village_name }}"
+                                class="max-h-full max-w-full object-contain">
+                        @else
+                            <span class="text-center text-[11px] text-gray-400">
+                                <i class="fas fa-image mb-1 block text-lg"></i>
+                                Belum ada logo
+                            </span>
+                        @endif
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <label for="logo" class="ak-label">Unggah Logo Baru</label>
+                        <input type="file" id="logo" name="logo" accept=".jpg,.jpeg,.png,.webp"
+                            class="block w-full cursor-pointer rounded-lg border border-gray-200 bg-white text-sm text-gray-600 file:mr-3 file:cursor-pointer file:border-0 file:bg-emerald-50 file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-emerald-700 hover:file:bg-emerald-100 @error('logo') border-red-400 @enderror">
+                        <p class="ak-help">
+                            Logo ini otomatis tampil di kop surat Layanan Surat. Format JPG, PNG, atau WebP,
+                            maksimal 2 MB. Logo dari file Word tidak ikut terimpor, jadi cukup unggah sekali di sini.
+                        </p>
+                        @error('logo')
+                            <p class="ak-error">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    @if ($profile->logoUrl())
+                        <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-gray-200 bg-gray-50 px-4 py-3">
+                            <input type="checkbox" name="remove_logo" value="1"
+                                class="mt-0.5 h-4 w-4 rounded border-gray-300 text-red-600 focus:ring-red-500">
+                            <span>
+                                <span class="block text-sm font-semibold text-gray-800">Hapus logo</span>
+                                <span class="mt-0.5 block text-xs text-gray-500">
+                                    Centang bila kop surat ingin ditampilkan tanpa logo.
+                                </span>
+                            </span>
+                        </label>
+                    @endif
                 </div>
             </div>
         </div>

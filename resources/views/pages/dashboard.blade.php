@@ -549,7 +549,7 @@
                     </div>
                 </a>
 
-                <a href="/layanan-desa?jenis=surat-desa"
+                <a href="/layanan-desa#surat-desa"
                     class="group flex items-center gap-4 rounded-2xl border border-gray-100 bg-white p-6 text-decoration-none shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500 hover:shadow-md">
                     <div
                         class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gray-50 text-gray-500 ring-1 ring-inset ring-gray-200 transition-all duration-300 group-hover:scale-105 group-hover:bg-emerald-500 group-hover:text-white group-hover:ring-emerald-500">

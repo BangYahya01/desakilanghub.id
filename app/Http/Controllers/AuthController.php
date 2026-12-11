@@ -19,6 +19,8 @@ class AuthController extends Controller
             'news' => $news,
             'profile' => \App\Support\VillageData::profile(),
             'stats' => \App\Support\VillageData::stats(),
+            'home' => \App\Models\HomepageSetting::currentOrDefault(),
+            'stops' => \App\Models\HomepageStop::publicStops(),
         ]);
     }
 

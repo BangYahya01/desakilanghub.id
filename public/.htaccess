@@ -23,3 +23,13 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 </IfModule>
+
+# Batas unggah template surat (diabaikan bila server memakai PHP-FPM/CGI).
+<IfModule mod_php.c>
+    php_value upload_max_filesize 16M
+    php_value post_max_size 24M
+</IfModule>
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 16M
+    php_value post_max_size 24M
+</IfModule>

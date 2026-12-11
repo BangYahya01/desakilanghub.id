@@ -5,6 +5,9 @@ use App\Http\Controllers\ComplaintController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FinanceController;
 use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\HomepageController;
+use App\Http\Controllers\LetterTemplateController;
+use App\Http\Controllers\NavigationItemController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\ResidentController;
 use App\Http\Controllers\SearchController;
@@ -89,6 +92,19 @@ Route::post('/admin/complaint/{id}/status', [ComplaintController::class, 'update
 Route::post('/admin/complaint/{id}/message', [ComplaintController::class, 'reply'])->middleware(['auth', 'role:Admin']);
 Route::delete('/admin/complaint/{id}', [ComplaintController::class, 'destroy'])->middleware(['auth', 'role:Admin']);
 
+// Layanan Surat (Admin)
+Route::get('/admin/surat', [LetterTemplateController::class, 'index'])->middleware(['auth', 'role:Admin']);
+Route::get('/admin/surat/create', [LetterTemplateController::class, 'create'])->middleware(['auth', 'role:Admin']);
+Route::post('/admin/surat', [LetterTemplateController::class, 'store'])->middleware(['auth', 'role:Admin']);
+Route::post('/admin/surat/convert-docx', [LetterTemplateController::class, 'convertDocx'])->middleware(['auth', 'role:Admin']);
+Route::post('/admin/surat/pratinjau', [LetterTemplateController::class, 'previewDraft'])->middleware(['auth', 'role:Admin']);
+Route::get('/admin/surat/penduduk', [LetterTemplateController::class, 'residents'])->middleware(['auth', 'role:Admin']);
+Route::get('/admin/surat/{template}/preview', [LetterTemplateController::class, 'preview'])->middleware(['auth', 'role:Admin']);
+Route::post('/admin/surat/{template}/render', [LetterTemplateController::class, 'render'])->middleware(['auth', 'role:Admin']);
+Route::get('/admin/surat/{template}/edit', [LetterTemplateController::class, 'edit'])->middleware(['auth', 'role:Admin']);
+Route::put('/admin/surat/{template}', [LetterTemplateController::class, 'update'])->middleware(['auth', 'role:Admin']);
+Route::delete('/admin/surat/{template}', [LetterTemplateController::class, 'destroy'])->middleware(['auth', 'role:Admin']);
+
 // Search
 Route::get('/search', [SearchController::class, 'search'])->middleware(['auth', 'role:Admin,User']);
 
@@ -128,3 +144,20 @@ Route::post('/admin/gallery', [GalleryController::class, 'store'])->middleware([
 Route::get('/admin/gallery/{gallery}/edit', [GalleryController::class, 'edit'])->middleware(['auth', 'role:Admin']);
 Route::put('/admin/gallery/{gallery}', [GalleryController::class, 'update'])->middleware(['auth', 'role:Admin']);
 Route::delete('/admin/gallery/{gallery}', [GalleryController::class, 'destroy'])->middleware(['auth', 'role:Admin']);
+
+// Navigation (Admin)
+Route::get('/admin/navigasi', [NavigationItemController::class, 'index'])->middleware(['auth', 'role:Admin']);
+Route::get('/admin/navigasi/create', [NavigationItemController::class, 'create'])->middleware(['auth', 'role:Admin']);
+Route::post('/admin/navigasi', [NavigationItemController::class, 'store'])->middleware(['auth', 'role:Admin']);
+Route::get('/admin/navigasi/{navigation}/edit', [NavigationItemController::class, 'edit'])->middleware(['auth', 'role:Admin']);
+Route::put('/admin/navigasi/{navigation}', [NavigationItemController::class, 'update'])->middleware(['auth', 'role:Admin']);
+Route::delete('/admin/navigasi/{navigation}', [NavigationItemController::class, 'destroy'])->middleware(['auth', 'role:Admin']);
+
+// Homepage content (Admin)
+Route::get('/admin/beranda', [HomepageController::class, 'index'])->middleware(['auth', 'role:Admin']);
+Route::put('/admin/beranda', [HomepageController::class, 'update'])->middleware(['auth', 'role:Admin']);
+Route::get('/admin/beranda/rute/create', [HomepageController::class, 'createStop'])->middleware(['auth', 'role:Admin']);
+Route::post('/admin/beranda/rute', [HomepageController::class, 'storeStop'])->middleware(['auth', 'role:Admin']);
+Route::get('/admin/beranda/rute/{stop}/edit', [HomepageController::class, 'editStop'])->middleware(['auth', 'role:Admin']);
+Route::put('/admin/beranda/rute/{stop}', [HomepageController::class, 'updateStop'])->middleware(['auth', 'role:Admin']);
+Route::delete('/admin/beranda/rute/{stop}', [HomepageController::class, 'destroyStop'])->middleware(['auth', 'role:Admin']);

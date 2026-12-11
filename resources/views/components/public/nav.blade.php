@@ -1,16 +1,8 @@
 @php
     $path = trim(request()->path(), '/');
 
-    $tabs = [
-        ['label' => 'Beranda', 'href' => '/', 'match' => ''],
-        ['label' => 'Profil', 'href' => '/profil-desa', 'match' => 'profil-desa'],
-        ['label' => 'Pemerintahan', 'href' => '/pemerintah-desa', 'match' => 'pemerintah-desa'],
-        ['label' => 'Layanan', 'href' => '/layanan-desa', 'match' => 'layanan-desa'],
-        ['label' => 'Transparansi', 'href' => '/transparansi', 'match' => 'transparansi'],
-        ['label' => 'Berita', 'href' => '/berita', 'match' => 'berita'],
-        ['label' => 'Galeri', 'href' => '/galeri-desa', 'match' => 'galeri-desa'],
-        ['label' => 'Kontak', 'href' => '/kontak-operasional', 'match' => 'kontak-operasional'],
-    ];
+    // Menu diambil dari tabel navigation_items (dikelola di /admin/navigasi).
+    $tabs = \App\Models\NavigationItem::publicTabs();
 
     $isActive = function (string $match) use ($path): bool {
         if ($match === '') {
@@ -40,8 +32,9 @@
 
         <nav aria-label="Navigasi utama" class="hidden flex-1 items-stretch justify-end overflow-x-auto lg:flex">
             @foreach ($tabs as $tab)
-                @php $active = $isActive($tab['match']); @endphp
+                @php $active = $tab['match'] !== null && $isActive($tab['match']); @endphp
                 <a href="{{ $tab['href'] }}" @if ($active) aria-current="page" @endif
+                    @if (!empty($tab['blank'])) target="_blank" rel="noopener noreferrer" @endif
                     class="relative inline-flex h-full shrink-0 items-center border-l border-[#e8eef7] px-4 text-[11px] font-semibold uppercase tracking-[0.12em] whitespace-nowrap no-underline transition-colors duration-150 {{ $active ? 'bg-[#043873] text-white' : 'text-[#4a5d75] hover:bg-[#eaf3fe] hover:text-[#043873]' }}">
                     {{ $tab['label'] }}
                     @if ($active)
@@ -75,8 +68,9 @@
     <nav id="public-nav-mobile" aria-label="Navigasi mobile"
         class="hidden w-full border-t border-[#e8eef7] bg-white lg:hidden">
         @foreach ($tabs as $tab)
-            @php $active = $isActive($tab['match']); @endphp
+            @php $active = $tab['match'] !== null && $isActive($tab['match']); @endphp
             <a href="{{ $tab['href'] }}" @if ($active) aria-current="page" @endif
+                @if (!empty($tab['blank'])) target="_blank" rel="noopener noreferrer" @endif
                 class="block border-b border-[#eef4fb] px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] no-underline transition-colors {{ $active ? 'bg-[#043873] text-white' : 'text-[#4a5d75] hover:bg-[#eaf3fe] hover:text-[#043873]' }}">
                 {{ $tab['label'] }}
             </a>

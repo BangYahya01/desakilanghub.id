@@ -127,7 +127,7 @@
                 <div>
                     <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#7fb2ea]">Layanan Populer</p>
                     <ul class="mt-4 space-y-2.5 text-sm">
-                        <li><a href="/layanan-desa#surat-desa" class="transition-colors hover:text-white">Template Surat Desa</a></li>
+                        <li><a href="/layanan-desa#surat-desa" class="transition-colors hover:text-white">Persyaratan Surat Desa</a></li>
                         <li><a href="/layanan-desa#administrasi" class="transition-colors hover:text-white">Administrasi Kependudukan</a></li>
                         <li><a href="/layanan-desa#sosial" class="transition-colors hover:text-white">Bantuan Sosial</a></li>
                         <li><a href="/layanan-desa#perizinan" class="transition-colors hover:text-white">Perizinan Usaha</a></li>

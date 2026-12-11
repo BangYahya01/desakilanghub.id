@@ -7,11 +7,12 @@ seluruh halaman dirender server. Antarmuka dan istilah bisnis memakai Bahasa Ind
 
 ## Fitur
 
-- **Publik**: beranda, profil desa, pemerintahan/perangkat desa, layanan & unduh
-  template surat, transparansi/PPID, berita, galeri, kontak.
+- **Publik**: beranda, profil desa, pemerintahan/perangkat desa, layanan &
+  persyaratan pembuatan surat, transparansi/PPID, berita, galeri, kontak.
 - **Admin**: dashboard, data penduduk (import/export Excel), akun warga,
   aduan warga, keuangan (pemasukan/pengeluaran), berita, galeri, profil desa,
-  perangkat desa, dan dokumen transparansi.
+  perangkat desa, dokumen transparansi, layanan surat (persyaratan + isi surat),
+  navigasi publik (menu header), dan konten beranda (hero, kartu statistik, kartu rute).
 - **Data terintegrasi**: jumlah penduduk, statistik, dan profil desa dihitung
   otomatis dari data penduduk berstatus **aktif** (tidak diisi manual).
 - **Warga**: registrasi akun (butuh persetujuan admin), profil, aduan.
@@ -58,7 +59,10 @@ php artisan serve --env=local --no-reload
    dan pastikan `APP_URL` sesuai domain.
 2. Impor database lewat phpMyAdmin: gunakan `database/exports/infinityfree-full.sql` untuk
    instalasi baru. Jika database lama **sudah berisi data**, jangan impor file schema —
-   jalankan `database/exports/infinityfree-upgrade.sql` (hanya menambah kolom baru).
+   jalankan `database/exports/infinityfree-upgrade.sql` (hanya menambah kolom/tabel baru,
+   termasuk `navigation_items`, `homepage_settings`, `homepage_stops`, dan kolom
+   `requirements`/`is_public` pada `letter_templates` untuk daftar syarat surat yang
+   dapat diubah dari admin).
    Penjelasan lengkap ada di `database/exports/README.md`.
 3. Konfigurasi secrets/variable GitHub Actions: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`,
    dan `FTP_SERVER_DIR` (misalnya `htdocs/`).

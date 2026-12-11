@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\LetterTemplate;
 use App\Models\VillageOfficial;
 use App\Support\VillageData;
 
@@ -33,6 +34,7 @@ class VillageInfoController extends Controller
     {
         return view('pages.village-info.layanan-desa', [
             'profile' => VillageData::profile(),
+            'letters' => LetterTemplate::publicLetters(),
         ]);
     }
 

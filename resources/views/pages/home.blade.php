@@ -6,62 +6,18 @@
 @endsection
 
 @php
-    $stops = [
-        [
-            'title' => 'Profil Desa',
-            'href' => '/profil-desa',
-            'icon' => 'fa-home',
-            'tag' => 'Informasi Umum',
-            'desc' => 'Sejarah, visi & misi, kondisi geografis, demografi, dan peta wilayah desa.',
-        ],
-        [
-            'title' => 'Pemerintahan',
-            'href' => '/pemerintah-desa',
-            'icon' => 'fa-users',
-            'tag' => 'Kelembagaan',
-            'desc' => 'Struktur organisasi, perangkat desa, BPD, dan lembaga kemasyarakatan.',
-        ],
-        [
-            'title' => 'Layanan Desa',
-            'href' => '/layanan-desa',
-            'icon' => 'fa-concierge-bell',
-            'tag' => 'Pelayanan',
-            'desc' => 'Panduan persyaratan, alur pelayanan, dan unduh formulir surat desa.',
-        ],
-        [
-            'title' => 'Transparansi & PPID',
-            'href' => '/transparansi',
-            'icon' => 'fa-balance-scale',
-            'tag' => 'Informasi Publik',
-            'desc' => 'Realisasi APBDes, dokumen RPJMDes/RKPDes, peraturan desa, dan DIP.',
-        ],
-        [
-            'title' => 'Berita & Informasi',
-            'href' => '/berita',
-            'icon' => 'fa-newspaper',
-            'tag' => 'Kabar Desa',
-            'desc' => 'Kabar terbaru, pengumuman, dan agenda kegiatan Desa Kilang.',
-        ],
-        [
-            'title' => 'Galeri Desa',
-            'href' => '/galeri-desa',
-            'icon' => 'fa-images',
-            'tag' => 'Dokumentasi',
-            'desc' => 'Dokumentasi foto kegiatan pemerintahan dan masyarakat desa.',
-        ],
-        [
-            'title' => 'Kontak & Jam Pelayanan',
-            'href' => '/kontak-operasional',
-            'icon' => 'fa-address-book',
-            'tag' => 'Bantuan',
-            'desc' => 'Alamat kantor, nomor telepon, email, dan jam pelayanan desa.',
-        ],
-    ];
+    $statCards = $home->statCards($stats, $stops->count());
 @endphp
 
 @section('content')
     {{-- ================= HERO ================= --}}
     <section class="relative overflow-hidden bg-[#043873] text-white">
+        @if ($home->hero_image_url)
+            <img src="{{ $home->hero_image_url }}" alt="Latar {{ $home->title }}"
+                class="absolute inset-0 h-full w-full object-cover">
+            <div aria-hidden="true" class="absolute inset-0 bg-[#043873]/25"></div>
+        @endif
+
         <div class="wp-hero-grid pointer-events-none absolute inset-0"></div>
         <div class="pointer-events-none absolute -right-24 -top-28 h-96 w-96 rounded-full bg-[#4f9cf9]/30 blur-3xl"></div>
         <div class="pointer-events-none absolute -left-28 bottom-0 h-80 w-80 rounded-full bg-[#ffe492]/10 blur-3xl"></div>
@@ -74,41 +30,32 @@
             </div>
 
             <p class="mt-6 text-[10px] font-bold uppercase tracking-[0.34em] text-[#ffe492]">
-                Pemerintah Kabupaten Lombok Timur
+                {{ $home->eyebrow }}
             </p>
             <h1 class="mx-auto mt-3 max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-                Desa Kilang
+                {{ $home->title }}
             </h1>
             <p class="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-[#c9dcf6] sm:text-base">
-                Kecamatan Montong Gading — satu pintu untuk profil desa, layanan warga, transparansi anggaran,
-                berita, dan dokumentasi kegiatan dalam satu rute.
+                {{ $home->subtitle }}
             </p>
 
             <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <a href="/login" class="wp-btn wp-btn-primary px-6 py-3 text-sm">
-                    <i class="fas fa-sign-in-alt"></i> Masuk ke Dashboard
+                <a href="{{ $home->primary_button_url ?: '/login' }}" class="wp-btn wp-btn-primary px-6 py-3 text-sm">
+                    <i class="fas fa-sign-in-alt"></i> {{ $home->primary_button_label ?: 'Masuk ke Dashboard' }}
                 </a>
-                <a href="#rute"
+                <a href="{{ $home->secondary_button_url ?: '#rute' }}"
                     class="wp-btn border border-white/20 bg-white/5 px-6 py-3 text-sm text-white backdrop-blur hover:bg-white hover:text-[#043873]">
-                    <i class="fas fa-route"></i> Jelajahi Rute Desa
+                    <i class="fas fa-route"></i> {{ $home->secondary_button_label ?: 'Jelajahi Rute Desa' }}
                 </a>
             </div>
 
             <dl class="mx-auto mt-12 grid max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3">
-                <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-5 backdrop-blur">
-                    <dt class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9fc3ee]">Dusun</dt>
-                    <dd class="mt-1 text-2xl font-extrabold text-white">
-                        {{ $stats['hamlets'] !== null ? str_pad((string) $stats['hamlets'], 2, '0', STR_PAD_LEFT) : '—' }}
-                    </dd>
-                </div>
-                <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-5 backdrop-blur">
-                    <dt class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9fc3ee]">Luas Wilayah</dt>
-                    <dd class="mt-1 text-2xl font-extrabold text-white">{{ $stats['area'] ?: '—' }}</dd>
-                </div>
-                <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-5 backdrop-blur">
-                    <dt class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9fc3ee]">Rute Layanan</dt>
-                    <dd class="mt-1 text-2xl font-extrabold text-white">{{ str_pad((string) count($stops), 2, '0', STR_PAD_LEFT) }}</dd>
-                </div>
+                @foreach ($statCards as $card)
+                    <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-5 backdrop-blur">
+                        <dt class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9fc3ee]">{{ $card['label'] }}</dt>
+                        <dd class="mt-1 text-2xl font-extrabold text-white">{{ $card['value'] }}</dd>
+                    </div>
+                @endforeach
             </dl>
         </div>
 
@@ -124,7 +71,7 @@
             <span class="wp-eyebrow"><i class="fas fa-route"></i> Itinerary Desa</span>
             <h2 class="wp-title mt-4">Rute Layanan Desa Kilang</h2>
             <p class="mt-3 text-sm leading-relaxed text-[#556987]">
-                Tujuh etape dari profil desa sampai kontak. Ikuti alurnya, atau langsung pilih tujuan yang Anda
+                {{ $stops->count() }} etape dari profil desa sampai kontak. Ikuti alurnya, atau langsung pilih tujuan yang Anda
                 butuhkan.
             </p>
         </div>
@@ -140,15 +87,16 @@
                         {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}
                     </div>
 
-                    <a href="{{ $stop['href'] }}"
+                    <a href="{{ $stop->href }}"
+                        @if ($stop->open_in_new_tab) target="_blank" rel="noopener noreferrer" @endif
                         class="wp-card wp-card-hover group flex flex-1 flex-col gap-3 p-5 text-decoration-none sm:flex-row sm:items-center sm:justify-between">
                         <div class="min-w-0">
                             <p class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#2f80ed]">
-                                <i class="fas {{ $stop['icon'] }}"></i> Etape
-                                {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }} · {{ $stop['tag'] }}
+                                <i class="fas {{ $stop->icon_class }}"></i> Etape
+                                {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }} · {{ $stop->tag }}
                             </p>
-                            <h3 class="mt-1 text-base font-bold text-[#043873]">{{ $stop['title'] }}</h3>
-                            <p class="mt-1 text-sm text-[#556987]">{{ $stop['desc'] }}</p>
+                            <h3 class="mt-1 text-base font-bold text-[#043873]">{{ $stop->title }}</h3>
+                            <p class="mt-1 text-sm text-[#556987]">{{ $stop->description }}</p>
                         </div>
                         <span
                             class="inline-flex w-fit shrink-0 items-center gap-2 rounded-lg bg-[#eaf3fe] px-4 py-2 text-xs font-semibold text-[#043873] transition-colors group-hover:bg-[#4f9cf9] group-hover:text-white">
