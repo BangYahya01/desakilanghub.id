@@ -92,13 +92,22 @@ jobs:
             exit 1
           fi
 
-      - name: Deploy via FTP
+      - name: Upload ke Hostinger
         uses: SamKirkland/FTP-Deploy-Action@v4.3.6
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ${{ vars.FTP_SERVER_DIR }}
           protocol: ftp
-          local-dir: deploy/
-          log-level: minimal
+          port: 21
+          local-dir: ./
+          server-dir: /public_html/
+          parallel: 1
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/.env
+            **/node_modules/**
+            **/storage/logs/**
+            **/storage/framework/cache/**
