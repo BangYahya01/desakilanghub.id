@@ -38,7 +38,7 @@ php artisan serve
 
 Akun seed: `admin@gmail.com` / `password`.
 
-`.env` utama dipakai untuk produksi (MySQL InfinityFree). Untuk development tanpa MySQL,
+`.env` utama dipakai untuk produksi Hostinger (MySQL). Untuk development tanpa MySQL,
 buat `.env.local` (gitignored) dengan `DB_CONNECTION=sqlite`, lalu jalankan:
 
 ```bash
@@ -53,20 +53,17 @@ Jika di Windows muncul `Failed to listen on 127.0.0.1:8000 (reason: ?)`, tambahk
 php artisan serve --env=local --no-reload
 ```
 
-## Deploy ke InfinityFree
+## Deploy ke Hostinger
 
 1. Isi kredensial database di `.env` (`DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`)
-   dan pastikan `APP_URL` sesuai domain.
-2. Impor database lewat phpMyAdmin: gunakan `database/exports/infinityfree-full.sql` untuk
-   instalasi baru. Jika database lama **sudah berisi data**, jangan impor file schema —
-   jalankan `database/exports/infinityfree-upgrade.sql` (hanya menambah kolom/tabel baru,
-   termasuk `navigation_items`, `homepage_settings`, `homepage_stops`, dan kolom
-   `requirements`/`is_public` pada `letter_templates` untuk daftar syarat surat yang
-   dapat diubah dari admin).
+   dan pastikan `APP_URL` sesuai domain Hostinger.
+2. Untuk database baru, impor `database/exports/hostinger-install.sql` lewat phpMyAdmin.
+   Untuk database lama yang sudah berisi data, backup dulu lalu jalankan
+   `database/exports/hostinger-upgrade.sql` melalui tab SQL phpMyAdmin.
    Penjelasan lengkap ada di `database/exports/README.md`.
 3. Konfigurasi secrets/variable GitHub Actions: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`,
-   dan `FTP_SERVER_DIR` (misalnya `htdocs/`).
-4. Push ke branch `main`; workflow `.github/workflows/deploy-infinityfree.yml` akan
+   dan `FTP_SERVER_DIR` (misalnya `public_html/`).
+4. Push ke branch `main`; workflow `.github/workflows/deploy-hostinger.yml` akan
    mengunggah aplikasi. Berkas `.env` **tidak** ikut terunggah — buat `.env` di hosting
    lewat File Manager sesuai nilai yang sama.
 

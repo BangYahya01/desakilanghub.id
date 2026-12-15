@@ -15,8 +15,8 @@ UI, docs, and business terms are in **Indonesian** — keep user-facing strings 
 
 ## Environment / database
 
-- `.env` disiapkan untuk **produksi InfinityFree** (MySQL). Isi `DB_HOST`, `DB_DATABASE`,
-  `DB_USERNAME`, dan `DB_PASSWORD` dari Control Panel InfinityFree sebelum deploy.
+- `.env` disiapkan untuk **produksi Hostinger** (MySQL). Isi `DB_HOST`, `DB_DATABASE`,
+  `DB_USERNAME`, dan `DB_PASSWORD` dari hPanel Hostinger sebelum deploy.
 - `.env.local` (gitignored) dipakai untuk **development lokal** dengan SQLite. Jalankan perintah
   lokal dengan `--env=local`, misalnya `php artisan serve --env=local` atau
   `php artisan migrate --seed --env=local`.
@@ -99,7 +99,7 @@ UI, docs, and business terms are in **Indonesian** — keep user-facing strings 
   (`NavigationItemController`, views under `pages/admin/navigasi`).
 - `NavigationItem::publicTabs()` feeds `components/public/nav.blade.php` and falls back to
   `NavigationItem::DEFAULTS` when the table is empty or missing (e.g. before the
-  InfinityFree SQL import runs).
+  Hostinger SQL import runs).
 - `url` accepts internal paths (`/profil-desa`), anchors (`#layanan`), and full URLs
   (`https://...`); internal values are normalized to a leading slash. Active state is derived
   from the URL path.
@@ -142,7 +142,7 @@ UI, docs, and business terms are in **Indonesian** — keep user-facing strings 
 
 ## Deploy
 
-- `.github/workflows/deploy-infinityfree.yml` deploys to shared hosting via FTP.
+- `.github/workflows/deploy-hostinger.yml` deploys to Hostinger shared hosting via FTP.
 - Treat executable config/scripts as source of truth over prose docs.
 
 ## Testing notes

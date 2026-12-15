@@ -1,23 +1,23 @@
 @php
     $menus = [
         1 => [
-            ['title' => 'Dashboard', 'path' => 'dashboard', 'icon' => 'fas fa-gauge-high', 'group' => 'Menu Utama'],
-            ['title' => 'Statistik Penduduk', 'path' => 'resident/statistik', 'icon' => 'fas fa-chart-column', 'group' => null],
+            ['title' => 'Dashboard', 'path' => 'dashboard', 'icon' => 'fas fa-tachometer-alt', 'group' => 'Menu Utama'],
+            ['title' => 'Statistik Penduduk', 'path' => 'resident/statistik', 'icon' => 'fas fa-chart-bar', 'group' => null],
             ['title' => 'Data Penduduk', 'path' => 'resident', 'icon' => 'fas fa-users', 'group' => null],
             ['title' => 'Aduan Warga', 'path' => 'admin/complaint', 'icon' => 'fas fa-scroll', 'group' => 'Layanan Warga'],
             ['title' => 'Layanan Surat', 'path' => 'admin/surat', 'icon' => 'fas fa-file-signature', 'group' => null],
             ['title' => 'Daftar Akun', 'path' => 'account-list', 'icon' => 'fas fa-user-check', 'group' => 'Pengaturan'],
             ['title' => 'Permintaan Akun', 'path' => 'account-request', 'icon' => 'fas fa-user-clock', 'group' => null],
-            ['title' => 'Konten Beranda', 'path' => 'admin/beranda', 'icon' => 'fas fa-pen-ruler', 'group' => 'Tampilan Publik'],
-            ['title' => 'Navigasi Publik', 'path' => 'admin/navigasi', 'icon' => 'fas fa-bars-staggered', 'group' => null],
+            ['title' => 'Konten Beranda', 'path' => 'admin/beranda', 'icon' => 'fas fa-paint-brush', 'group' => 'Tampilan Publik'],
+            ['title' => 'Navigasi Publik', 'path' => 'admin/navigasi', 'icon' => 'fas fa-stream', 'group' => null],
             ['title' => 'Berita Terkini', 'path' => 'admin/news', 'icon' => 'fas fa-newspaper', 'group' => 'Informasi Publik'],
             ['title' => 'Galeri Desa', 'path' => 'admin/gallery', 'icon' => 'fas fa-images', 'group' => null],
-            ['title' => 'Profil Desa', 'path' => 'admin/profil-desa', 'icon' => 'fas fa-house', 'group' => 'Profil & Pemerintahan'],
+            ['title' => 'Profil Desa', 'path' => 'admin/profil-desa', 'icon' => 'fas fa-home', 'group' => 'Profil & Pemerintahan'],
             ['title' => 'Perangkat Desa', 'path' => 'admin/perangkat-desa', 'icon' => 'fas fa-user-tie', 'group' => null],
             ['title' => 'Transparansi Desa', 'path' => 'admin/transparansi', 'icon' => 'fas fa-folder-open', 'group' => 'Informasi Publik'],
         ],
         2 => [
-            ['title' => 'Dashboard', 'path' => 'dashboard', 'icon' => 'fas fa-gauge-high', 'group' => 'Menu Utama'],
+            ['title' => 'Dashboard', 'path' => 'dashboard', 'icon' => 'fas fa-tachometer-alt', 'group' => 'Menu Utama'],
             ['title' => 'Aduan Saya', 'path' => 'complaint', 'icon' => 'fas fa-scroll', 'group' => 'Layanan Warga'],
         ],
     ];
@@ -92,7 +92,7 @@
 
                     <a href="/layanan-desa"
                         class="mb-0.5 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {{ $pelayananActive ? 'bg-emerald-50 text-emerald-700' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
-                        <i class="fas fa-screwdriver-wrench w-4 text-center text-[13px] {{ $pelayananActive ? 'text-emerald-600' : 'text-gray-400' }}"></i>
+                        <i class="fas fa-tools w-4 text-center text-[13px] {{ $pelayananActive ? 'text-emerald-600' : 'text-gray-400' }}"></i>
                         <span class="truncate">Layanan Desa</span>
                     </a>
 
@@ -105,12 +105,14 @@
                     </button>
                     <div id="keuangan-menu" class="{{ $keuanganActive ? '' : 'hidden' }} mb-1 ml-7 space-y-0.5 border-l border-gray-100 pl-3">
                         <a href="/finance/income"
-                            class="block rounded-lg px-3 py-2 text-[13px] font-medium transition-colors {{ request()->is('finance/income*') ? 'bg-emerald-50 text-emerald-700' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900' }}">
-                            Pemasukan Desa
+                            class="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors {{ request()->is('finance/income*') ? 'bg-emerald-50 text-emerald-700' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900' }}">
+                            <i class="fas fa-arrow-down w-3.5 text-center text-[11px] {{ request()->is('finance/income*') ? 'text-emerald-600' : 'text-gray-400' }}"></i>
+                            <span>Pemasukan Desa</span>
                         </a>
                         <a href="/finance/expense"
-                            class="block rounded-lg px-3 py-2 text-[13px] font-medium transition-colors {{ request()->is('finance/expense*') ? 'bg-emerald-50 text-emerald-700' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900' }}">
-                            Pengeluaran Desa
+                            class="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors {{ request()->is('finance/expense*') ? 'bg-emerald-50 text-emerald-700' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900' }}">
+                            <i class="fas fa-arrow-up w-3.5 text-center text-[11px] {{ request()->is('finance/expense*') ? 'text-emerald-600' : 'text-gray-400' }}"></i>
+                            <span>Pengeluaran Desa</span>
                         </a>
                     </div>
                 @endif

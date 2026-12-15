@@ -1,6 +1,6 @@
 -- ============================================================
 -- Web Desa Kilang - Instalasi lengkap (untuk Hostinger)
--- Gabungan: infinityfree-full.sql + infinityfree-upgrade.sql
+-- Struktur tabel + data awal + pembaruan skema terbaru.
 -- Cocok untuk database BARU (belum ada tabel).
 -- Impor sekali lewat phpMyAdmin > Import > Go.
 -- ============================================================
@@ -429,7 +429,7 @@ UNLOCK TABLES;
 -- ============================================================
 
 -- ============================================================
--- Upgrade database InfinityFree TANPA menghapus data lama
+-- Upgrade database Hostinger TANPA menghapus data lama
 -- ------------------------------------------------------------
 -- Jalankan file ini di phpMyAdmin (tab SQL) pada database desa.
 -- Aman dijalankan berulang kali: kolom hanya ditambah jika belum ada.
