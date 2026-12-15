@@ -103,6 +103,7 @@ jobs:
           local-dir: ./
           server-dir: /public_html/
           parallel: 1
+          timeout: 120000
           exclude: |
             **/.git*
             **/.git*/**
