@@ -64,9 +64,6 @@ UI, docs, and business terms are in **Indonesian** — keep user-facing strings 
 - Isi surat (`content`) boleh kosong selama `requirements` terisi; keduanya kosong ditolak.
 - `LetterTemplateSeeder` mengisi 10 jenis surat beserta syaratannya untuk instalasi baru, memakai
   `updateOrCreate` per nama sehingga aman dijalankan berulang kali.
-- 70 file `.docx`/`.rtf`/`.doc` lama di `public/templates/surat` **tetap ada** sebagai arsip,
-  tapi sudah tidak tampil di halaman publik.
-
 - Di Windows, `php artisan serve` bisa gagal dengan `Failed to listen on 127.0.0.1:8000
   (reason: ?)` karena env `Path`/`SystemRoot` tidak diteruskan ke proses PHP anak. Gunakan
   `php artisan serve --env=local --no-reload` sebagai gantinya.
