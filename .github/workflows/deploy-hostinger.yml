@@ -100,7 +100,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
           port: 21
-          local-dir: ./
+          local-dir: deploy/
           server-dir: /public_html/
           parallel: 1
           timeout: 120000
@@ -110,5 +110,6 @@ jobs:
             **/.github/**
             **/.env
             **/node_modules/**
+            **/vendor/**
             **/storage/logs/**
             **/storage/framework/cache/**
