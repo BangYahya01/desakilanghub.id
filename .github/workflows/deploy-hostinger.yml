@@ -1,9 +1,6 @@
 name: Deploy ke Hostinger
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
